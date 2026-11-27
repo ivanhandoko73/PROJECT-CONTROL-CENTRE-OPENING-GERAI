@@ -21,8 +21,8 @@
 </head>
 <body>
 <section id="loginScreen">
- <div><div class="brand"><img src="assets/logo-smart.png" alt="SMART"><span>SMART FINANCE</span></div><div class="eyebrow" style="margin-top:48px">Opening Gerai Management</div><h1>PROJECT<br>CONTROL<br><span>OPENING GERAI</span></h1><p class="lead">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p><div class="stats"><div class="stat"><strong>7 CAB</strong><small>AREA OPERASIONAL</small></div><div class="stat"><strong>15 Gerai</strong><small>LOKASI PEMBUKAAN</small></div><div class="stat"><strong>465</strong><small>DATA AKTIVITAS AWAL</small></div></div></div>
- <div class="panel"><div class="eyebrow">Secure Workspace Access</div><h2>Selamat datang.</h2><p class="muted">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="email@perusahaan.com" required value="handvi@project.org"><label>Password</label><div class="pw"><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password"><button type="button" id="togglePw">SHOW</button></div><div class="options"><label><input id="remember" type="checkbox" checked> Ingat saya</label><button class="secondary" type="button" id="forgotBtn">Lupa password?</button></div><button class="primary" id="loginBtn" style="width:100%">SIGN IN</button><div id="loginMsg" class="message"></div></form></div>
+ <div><div class="brand"><img src="assets/logo-smart.png" alt="SMART"><span>SMART FINANCE</span></div><div class="eyebrow" style="margin-top:48px">Opening Gerai Management</div><h1>PROJECT<br>CONTROL<br><span>OPENING GERAI</span></h1><p class="lead">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p><div class="stats"><div class="stat"><strong>Data Supabase</strong><small>AREA OPERASIONAL</small></div><div class="stat"><strong>Master Gerai</strong><small>LOKASI PEMBUKAAN</small></div><div class="stat"><strong>Live Data</strong><small>AKTIVITAS DARI SUPABASE</small></div></div></div>
+ <div class="panel"><div class="eyebrow">Secure Workspace Access</div><h2>Selamat datang.</h2><p class="muted">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="email@perusahaan.com" required><label>Password</label><div class="pw"><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password"><button type="button" id="togglePw">SHOW</button></div><div class="options"><label><input id="remember" type="checkbox" checked> Ingat saya</label><button class="secondary" type="button" id="forgotBtn">Lupa password?</button></div><button class="primary" id="loginBtn" style="width:100%">SIGN IN</button><div id="loginMsg" class="message"></div></form></div>
 </section>
 <div id="app" class="hidden">
  <aside class="sidebar"><div class="brand side-brand"><img src="assets/logo-smart.png" alt=""><span>SMART FINANCE</span></div>
@@ -47,14 +47,14 @@
  </section>
  <section class="page hidden" id="page-import">
   <div class="page-head"><div><h2>Import / Export Excel</h2><div class="muted">Format kolom mengikuti file sumber DATA PROGRESS pada sheet DTB_PROGRESS.</div></div></div>
-  <div class="grid2"><div class="card"><h3>Import Excel</h3><p class="muted">Pilih file .xlsx atau .xls. Sistem mencocokkan CAB, NAMA GERAI, dan AKTIVITAS / PARAMETER dengan master data Supabase. Data aktivitas yang cocok akan diperbarui berdasarkan pasangan gerai + aktivitas.</p><div class="drop"><input type="file" id="excelFile" accept=".xlsx,.xls,.csv"><p class="muted">Pilih file Excel dari komputer Anda.</p></div><div class="toolbar"><button class="primary" id="importBtn">Mulai Import</button><button class="secondary" id="templateBtn">Unduh Template</button></div><div id="importMsg" class="message"></div></div>
+  <div class="grid2"><div class="card"><h3>Import Excel</h3><p class="muted">Pilih file .xlsx atau .xls. Sistem mencocokkan CAB, NAMA GERAI, dan AKTIVITAS / PARAMETER dengan master data Supabase. Data aktivitas yang cocok akan diperbarui berdasarkan pasangan gerai + aktivitas.</p><div class="drop"><input type="file" id="excelFile" accept=".xlsx,.xls,.csv"><p class="muted">Pilih file Excel dari komputer Anda.</p></div><div class="toolbar"><button class="primary" id="importBtn">Mulai Import</button><button class="secondary" id="templateBtn">Unduh Template</button></div><div id="importMsg" class="message"></div><div id="importPreview" class="card hidden" style="margin-top:14px"><h3>Preview Import</h3><div id="importPreviewInfo" class="muted"></div><div class="table-wrap" style="margin-top:10px"><table style="min-width:700px"><thead><tr><th>CAB</th><th>GERAI</th><th>AKTIVITAS</th><th>PROGRESS</th><th>STATUS</th></tr></thead><tbody id="importPreviewBody"></tbody></table></div><div class="modal-actions"><button type="button" class="secondary" id="cancelImportBtn">Batal</button><button type="button" class="primary" id="confirmImportBtn">Konfirmasi & Simpan ke Supabase</button></div></div></div>
   <div class="card"><h3>Export Excel</h3><p class="muted">Unduh seluruh data progres yang dapat diakses oleh akun Anda, termasuk nama CAB, gerai, aktivitas, tanggal rencana, tanggal aktual, progres, catatan, tindak lanjut, dan status.</p><button class="primary" id="exportBtn">⇩ Export Semua Data</button><div id="exportMsg" class="message"></div><p class="muted" style="margin-top:17px">Catatan: akses data tetap mengikuti Row Level Security (RLS) Supabase. File ekspor hanya berisi baris yang diizinkan untuk akun yang sedang login.</p></div></div>
  </section>
  <section class="page hidden" id="page-voice">
   <div class="page-head"><div><h2>Asisten Analisis Progres</h2><div class="muted">Ketik pertanyaan tanpa mikrofon, atau gunakan perintah suara bila tersedia.</div></div></div>
   <div class="voice-box"><div class="toolbar"><input id="assistantInput" placeholder="Contoh: Progress BEKASI atau CAB dengan progress paling rendah" style="flex:1;min-width:240px"><button class="primary" id="assistantSend">Kirim</button></div>
   <div class="toolbar"><button class="secondary" id="listenBtn">🎙 Mulai Bicara</button><button class="secondary" id="stopVoiceBtn">Hentikan Suara</button></div>
-  <div class="muted">Contoh: “Progress BEKASI”, “CAB dengan progress paling rendah”, “Aktivitas paling terlambat di BSD”, “Ringkasan seluruh CAB”.</div>
+  <div class="muted">Contoh: “Progress BEKASI”, “CAB dengan progress paling rendah”, “Aktivitas paling terlambat di BSD”, “Catatan BSD”, “RAB”, “Export BSD”, atau “Import”. Pertanyaan dicari pada kolom yang tersedia di database.</div>
   <hr style="border-color:#29435f;margin:17px 0"><div class="eyebrow">Pertanyaan / hasil pengenalan suara</div><div class="voice-output" id="voiceTranscript">Belum ada pertanyaan.</div>
   <div class="eyebrow" style="margin-top:15px">Respons asisten</div><div class="voice-output" id="voiceResponse">Saya siap membantu menganalisis progres CAB dan gerai.</div><div id="assistantReport" style="margin-top:18px"></div></div>
  </section>
@@ -142,7 +142,7 @@ function openModal(r=null){
 function closeModal(){$("editModal").classList.add("hidden")}
 $("addBtn").addEventListener("click",()=>openModal());$("closeModal").addEventListener("click",closeModal);$("cancelModal").addEventListener("click",closeModal);
 $("progressBody").addEventListener("click",async e=>{const eb=e.target.closest("[data-edit]");if(eb){openModal(rows.find(r=>r.id===eb.dataset.edit));return}const dbt=e.target.closest("[data-delete]");if(dbt){const r=rows.find(x=>x.id===dbt.dataset.delete);if(!confirm(`Hapus aktivitas "${r.activity_name}" untuk ${r.gerai_name}?`))return;const {error}=await db.from("progress_aktivitas").delete().eq("id",r.id);if(error)alert("Gagal hapus: "+error.message);else{await loadProgress();}}});
-$("editForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("saveRowBtn");b.disabled=true;const payload={gerai_id:$("fGerai").value,aktivitas_id:$("fActivity").value,timeline:$("fTimeline").value?Number($("fTimeline").value):null,plan_start:$("fPlanStart").value||null,plan_finish:$("fPlanFinish").value||null,actual_start:$("fActualStart").value||null,actual_finish:$("fActualFinish").value||null,progress_percent:Number($("fProgress").value||0),status:$("fStatus").value,catatan:$("fNotes").value||null,tindak_lanjut:$("fFollowup").value||null,updated_by:currentUser.id};if(!payload.actual_start&&!payload.actual_finish&&payload.progress_percent===0&&payload.status==="BELUM DIKERJAKAN"){}const id=$("rowId").value;let res;if(id)res=await db.from("progress_aktivitas").update(payload).eq("id",id);else res=await db.from("progress_aktivitas").insert({...payload,created_by:currentUser.id});b.disabled=false;if(res.error){showMsg($("formMsg"),"Gagal menyimpan: "+res.error.message);return}closeModal();await loadProgress();});
+$("editForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("saveRowBtn");b.disabled=true;const payload={gerai_id:$("fGerai").value,aktivitas_id:$("fActivity").value,timeline:$("fTimeline").value?Number($("fTimeline").value):null,plan_start:$("fPlanStart").value||null,plan_finish:$("fPlanFinish").value||null,actual_start:$("fActualStart").value||null,actual_finish:$("fActualFinish").value||null,progress_percent:Number($("fProgress").value||0),status:$("fStatus").value,catatan:$("fNotes").value||null,tindak_lanjut:$("fFollowup").value||null,updated_by:currentUser.id};if(!payload.actual_start&&!payload.actual_finish&&payload.progress_percent===0&&payload.status==="BELUM DIKERJAKAN"){}const id=$("rowId").value;const old=id?rows.find(x=>x.id===id):null;const summary=`${id?"Ubah":"Tambah"} data aktivitas?\nCAB: ${cabs.find(x=>x.id===$("fCab").value)?.cab_name||"-"}\nGerai: ${gerais.find(x=>x.id===$("fGerai").value)?.gerai_name||"-"}\nAktivitas: ${activities.find(x=>x.id===$("fActivity").value)?.activity_name||"-"}\nPlan Finish: ${old?.plan_finish||"(kosong)"} → ${payload.plan_finish||"(kosong)"}\nProgress: ${old?progressValue(old):"(baru)"}% → ${payload.progress_percent}%`;if(!confirm(summary+"\n\nLanjutkan menyimpan ke Supabase?")){b.disabled=false;return}let res;if(id)res=await db.from("progress_aktivitas").update(payload).eq("id",id).select("id").maybeSingle();else res=await db.from("progress_aktivitas").insert({...payload,created_by:currentUser.id}).select("id").maybeSingle();b.disabled=false;if(res.error||!res.data){showMsg($("formMsg"),"Gagal memverifikasi penyimpanan: "+(res.error?.message||"Tidak ada record dikembalikan."));return}closeModal();await loadProgress();});
 $("searchInput").addEventListener("input",renderTable);$("cabFilter").addEventListener("change",renderTable);$("statusFilter").addEventListener("change",renderTable);$("clearFilter").addEventListener("click",()=>{$("searchInput").value="";$("cabFilter").value="";$("statusFilter").value="";renderTable()});
 async function refreshAll(){await loadMasters();fillSelectors();await loadProgress()}
 async function enterApp(user){currentUser=user;try{await getProfile(user);await refreshAll();$("userName").textContent=profile.full_name||user.email;$("userRole").textContent=roleName()+" · "+access.role;$("sideRole").textContent="Role: "+roleName()+" / "+access.role;$("avatar").textContent=(profile.full_name||user.email||"S").charAt(0).toUpperCase();showApp();setPage("dashboard");}catch(e){await db.auth.signOut();showLogin();showMsg($("loginMsg"),e.message)}}
@@ -165,22 +165,72 @@ function parseStatusAndNote(raw){
  if(!matched)return {status:"BELUM DIKERJAKAN",note:text};
  return {status:matched,note:text.slice(matched.length).replace(/^\s*(?::|-)?\s*/,"").trim()};
 }
-$("importBtn").addEventListener("click",async()=>{
- const file=$("excelFile").files[0];if(!file){showMsg($("importMsg"),"Pilih file Excel terlebih dahulu.");return}if(!canEdit){showMsg($("importMsg"),"Akun Anda tidak memiliki hak import.");return}
- const btn=$("importBtn");btn.disabled=true;showMsg($("importMsg"),"Membaca file dan mencocokkan master data…","success");
+
+let pendingImport=[];
+async function prepareImport(){
+ const file=$("excelFile").files[0];if(!file){showMsg($("importMsg"),"Pilih file Excel terlebih dahulu.");return}
+ if(!canEdit){showMsg($("importMsg"),"Akun Anda tidak memiliki hak import.");return}
+ const btn=$("importBtn");btn.disabled=true;pendingImport=[];$("importPreview").classList.add("hidden");
  try{
-  const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array",cellDates:true});const sheet=wb.Sheets["DTB_PROGRESS"]||wb.Sheets[wb.SheetNames[0]];const raw=XLSX.utils.sheet_to_json(sheet,{range:3,defval:""});if(!raw.length)throw Error("Sheet tidak memiliki baris data.");
-  const cabMap=new Map(cabs.map(x=>[norm(x.cab_name),x]));const geraiMap=new Map(gerais.map(x=>[norm(x.gerai_name),x]));const actMap=new Map(activities.map(x=>[norm(x.activity_name),x]));
-  const batch=[],issues=[];for(let i=0;i<raw.length;i++){const o=raw[i],cabName=val(o,"CAB","Cab"),geraiName=val(o,"NAMA GERAI","Nama Gerai"),actName=val(o,"AKTIVITAS / PARAMETER","AKTIVITAS/PARAMETER","Aktivitas / Parameter");if(!cabName&&!geraiName&&!actName)continue;const cab=cabMap.get(norm(cabName)),gerai=geraiMap.get(norm(geraiName)),act=actMap.get(norm(actName));if(!cab||!gerai||!act||gerai.cab_id!==cab.id){issues.push(`Baris ${i+2}: master CAB/gerai/aktivitas tidak cocok (${cabName} / ${geraiName} / ${actName})`);continue}
-   const astart=excelDate(val(o,"ACTUAL START","Actual Start")), afin=excelDate(val(o,"ACTUAL FINISH","Actual Finish"));let pct=val(o,"% PROGRESS","PROGRESS","progress_percent");if(pct==="")pct=((astart?1:0)+(afin?1:0))*50;else{pct=Number(String(pct).replace("%","").replace(",","."));if(pct>0&&pct<=1)pct*=100;}pct=Math.max(0,Math.min(100,Number(pct)||0));
-   const parsed=parseStatusAndNote(val(o,"STATUS","Status"));const originalNote=String(val(o,"CATATAN","Catatan")||"").trim();const combinedNote=[originalNote,parsed.note?("Catatan tambahan dari kolom STATUS: "+parsed.note):""].filter(Boolean).join("\n\n");batch.push({source_excel_id:Number(val(o,"ID","source_excel_id"))||null,gerai_id:gerai.id,aktivitas_id:act.id,timeline:Number(val(o,"TIMELINE","Timeline"))||null,plan_start:excelDate(val(o,"PLAN START","Plan Start")),plan_finish:excelDate(val(o,"PLAN FINISH","Plan Finish")),actual_start:astart,actual_finish:afin,progress_percent:pct,catatan:combinedNote||null,tindak_lanjut:String(val(o,"TINDAK LANJUT","Tindak Lanjut")||"")||null,status:parsed.status,updated_by:currentUser.id});
+  const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});
+  const sheet=wb.Sheets["DTB_PROGRESS"]||wb.Sheets[wb.SheetNames[0]];
+  const raw=XLSX.utils.sheet_to_json(sheet,{range:3,defval:""});
+  if(!raw.length)throw Error("Sheet tidak memiliki baris data.");
+  const cabMap=new Map(cabs.map(x=>[norm(x.cab_name),x]));
+  const geraiMap=new Map(gerais.map(x=>[norm(x.gerai_name),x]));
+  const actMap=new Map(activities.map(x=>[norm(x.activity_name),x]));
+  const batch=[],issues=[];
+  for(let i=0;i<raw.length;i++){
+   const o=raw[i],cabName=val(o,"CAB","Cab"),geraiName=val(o,"NAMA GERAI","Nama Gerai"),actName=val(o,"AKTIVITAS / PARAMETER","AKTIVITAS/PARAMETER","Aktivitas / Parameter");
+   if(!cabName&&!geraiName&&!actName)continue;
+   const cab=cabMap.get(norm(cabName)),gerai=geraiMap.get(norm(geraiName)),act=actMap.get(norm(actName));
+   if(!cab||!gerai||!act||gerai.cab_id!==cab.id){issues.push(`Baris Excel ${i+5}: master CAB/gerai/aktivitas tidak cocok (${cabName} / ${geraiName} / ${actName})`);continue}
+   const astart=excelDate(val(o,"ACTUAL START","Actual Start")),afin=excelDate(val(o,"ACTUAL FINISH","Actual Finish"));
+   let pct=val(o,"% PROGRESS","PROGRESS","progress_percent");
+   if(pct==="")pct=((astart?1:0)+(afin?1:0))*50;
+   else {pct=Number(String(pct).replace("%","").replace(",","."));if(pct>0&&pct<=1)pct*=100;}
+   pct=Math.max(0,Math.min(100,Number(pct)||0));
+   const parsed=parseStatusAndNote(val(o,"STATUS","Status"));
+   const originalNote=String(val(o,"CATATAN","Catatan")||"").trim();
+   const combinedNote=[originalNote,parsed.note?("Catatan tambahan dari kolom STATUS: "+parsed.note):""].filter(Boolean).join("\n\n");
+   batch.push({source_excel_id:Number(val(o,"ID","source_excel_id"))||null,gerai_id:gerai.id,aktivitas_id:act.id,timeline:Number(val(o,"TIMELINE","Timeline"))||null,plan_start:excelDate(val(o,"PLAN START","Plan Start")),plan_finish:excelDate(val(o,"PLAN FINISH","Plan Finish")),actual_start:astart,actual_finish:afin,progress_percent:pct,catatan:combinedNote||null,tindak_lanjut:String(val(o,"TINDAK LANJUT","Tindak Lanjut")||"")||null,status:parsed.status,updated_by:currentUser.id});
   }
   if(!batch.length)throw Error("Tidak ada baris valid. Periksa kecocokan nama master data.");
-  let success=0;for(let i=0;i<batch.length;i+=100){const part=batch.slice(i,i+100);const {error}=await db.from("progress_aktivitas").upsert(part,{onConflict:"gerai_id,aktivitas_id"});if(error)throw Error(`Gagal pada batch ${Math.floor(i/100)+1}: ${error.message}`);success+=part.length;}
-  await refreshAll();const summary=`Import selesai: ${success} baris diproses. ${issues.length} baris dilewati karena master data tidak cocok.`+(issues.length?"\nContoh: "+issues.slice(0,5).join(" | "):"");showMsg($("importMsg"),summary,"success");
- }catch(e){showMsg($("importMsg"),e.message)}finally{btn.disabled=false}
+  pendingImport=batch;
+  $("importPreviewInfo").textContent=`File: ${file.name} · ${batch.length} baris valid · ${issues.length} baris bermasalah/tidak cocok. Tidak ada data yang disimpan sebelum Anda menekan Konfirmasi. ${issues.length? "Contoh masalah: "+issues.slice(0,4).join(" | "):""}`;
+  $("importPreviewBody").innerHTML=batch.slice(0,12).map(x=>{const g=gerais.find(z=>z.id===x.gerai_id),c=cabs.find(z=>z.id===g?.cab_id),a=activities.find(z=>z.id===x.aktivitas_id);return `<tr><td>${esc(c?.cab_name)}</td><td>${esc(g?.gerai_name)}</td><td>${esc(a?.activity_name)}</td><td>${x.progress_percent}%</td><td>${esc(x.status)}</td></tr>`}).join("");
+  $("importPreview").classList.remove("hidden");
+  showMsg($("importMsg"),"Preview siap. Periksa baris contoh dan masalah sebelum menyimpan.","success");
+ }catch(e){showMsg($("importMsg"),"Import dibatalkan: "+e.message)}
+ finally{btn.disabled=false}
+}
+$("importBtn").addEventListener("click",prepareImport);
+$("cancelImportBtn").addEventListener("click",()=>{pendingImport=[];$("importPreview").classList.add("hidden");showMsg($("importMsg"),"Import dibatalkan. Tidak ada data yang diubah.","success")});
+$("confirmImportBtn").addEventListener("click",async()=>{
+ if(!pendingImport.length||!canEdit)return;
+ const b=$("confirmImportBtn");b.disabled=true;
+ try{
+  let saved=0;
+  for(let i=0;i<pendingImport.length;i+=100){
+   const part=pendingImport.slice(i,i+100);
+   const {error}=await db.from("progress_aktivitas").upsert(part,{onConflict:"gerai_id,aktivitas_id"});
+   if(error)throw Error(`Gagal menyimpan batch ${Math.floor(i/100)+1}: ${error.message}`);
+   saved+=part.length;
+  }
+  await refreshAll();
+  const verified=pendingImport.filter(x=>rows.some(r=>r.gerai_id===x.gerai_id&&r.aktivitas_id===x.aktivitas_id&&Number(progressValue(r))===Number(x.progress_percent))).length;
+  pendingImport=[];$("importPreview").classList.add("hidden");
+  if(verified!==saved)showMsg($("importMsg"),`Upsert tanpa error untuk ${saved} baris, tetapi verifikasi baca ulang hanya cocok ${verified} baris. Periksa RLS, trigger, dan data di Monitoring Data.`,"error");
+  else showMsg($("importMsg"),`Berhasil: ${verified} dari ${saved} baris terverifikasi dengan membaca ulang data dari Supabase. Data aplikasi telah dimuat ulang.`,"success");
+ }catch(e){showMsg($("importMsg"),"Penyimpanan ke Supabase gagal: "+e.message)}
+ finally{b.disabled=false}
 });
-$("exportBtn").addEventListener("click",()=>{if(!window.XLSX){showMsg($("exportMsg"),"Library Excel tidak termuat. Periksa koneksi internet.");return}const data=rows.map(r=>({ID:r.source_excel_id,CAB:r.cab_name,"NAMA GERAI":r.gerai_name,"AKTIVITAS / PARAMETER":r.activity_name,TIMELINE:r.timeline,"PLAN START":r.plan_start,"PLAN FINISH":r.plan_finish,"ACTUAL START":r.actual_start,"ACTUAL FINISH":r.actual_finish,"% PROGRESS":progressValue(r)/100,CATATAN:r.catatan,"TINDAK LANJUT":r.tindak_lanjut,STATUS:r.status}));const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx");showMsg($("exportMsg"),`${data.length} baris berhasil disiapkan untuk diunduh.`,"success")});
+function exportRows(list,filename){
+ if(!window.XLSX){showMsg($("exportMsg"),"Library Excel tidak termuat. Periksa koneksi internet.");return}
+ const data=list.map(r=>({ID:r.source_excel_id,CAB:r.cab_name,"NAMA GERAI":r.gerai_name,"AKTIVITAS / PARAMETER":r.activity_name,TIMELINE:r.timeline,"PLAN START":r.plan_start,"PLAN FINISH":r.plan_finish,"ACTUAL START":r.actual_start,"ACTUAL FINISH":r.actual_finish,"% PROGRESS":progressValue(r)/100,CATATAN:r.catatan,"TINDAK LANJUT":r.tindak_lanjut,STATUS:r.status}));
+ const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,filename);showMsg($("exportMsg"),`${data.length} baris diekspor ke ${filename}.`,"success");
+}
+$("exportBtn").addEventListener("click",()=>exportRows(rows,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx"));
 $("templateBtn").addEventListener("click",()=>{const ws=XLSX.utils.aoa_to_sheet([["ID","CAB","NAMA GERAI","AKTIVITAS / PARAMETER","TIMELINE","PLAN START","PLAN FINISH","ACTUAL START","ACTUAL FINISH","% PROGRESS","CATATAN","TINDAK LANJUT","STATUS"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"TEMPLATE_IMPORT_PROGRESS_GERAI.xlsx")});
 
 // Text & voice analytics assistant
@@ -199,10 +249,47 @@ function showCABReport(name){const cab=cabAnalysis().find(x=>norm(x.name)===norm
  <div class="assistant-report-card"><h3>Aktivitas paling terlambat</h3>${late.length?`<ol>${late.slice(0,10).map(r=>`<li><b>${esc(r.activity_name)}</b> — ${esc(r.gerai_name)}<br><span class="muted">Progres ${progressValue(r).toFixed(1)}% · terlambat ${r.delay} hari · Plan finish ${r.plan_finish||"-"} · Actual finish ${r.actual_finish||"belum selesai"}</span>${r.tindak_lanjut?`<br><span class="muted">Tindak lanjut: ${esc(r.tindak_lanjut)}</span>`:""}</li>`).join("")}</ol>`:"Tidak ada aktivitas terlambat yang terdeteksi."}</div>
  <div class="assistant-report-card"><h3>Gerai dengan progres terendah</h3>${stores.slice(0,8).map(x=>`<p style="display:flex;justify-content:space-between;border-bottom:1px solid #29435f;padding:5px 0"><span>${esc(x.name)}</span><b>${x.avg.toFixed(1)}%</b></p>`).join("")}<p class="muted">Aktivitas HOLD: ${hold}</p></div></div>`;
  drawMiniChart("assistantChart",stores.slice(0,10).map(x=>x.name),stores.slice(0,10).map(x=>x.avg));const worst=late[0];say(`CAB ${cab.name}. Rata-rata progres ${cab.avg.toFixed(1)} persen. Ada ${cab.stores} gerai, ${cab.list.length} aktivitas dan ${late.length} aktivitas terlambat. ${worst?`Paling terlambat ${worst.activity_name} di ${worst.gerai_name}, ${worst.delay} hari.`:"Tidak ada keterlambatan terdeteksi."}`)}
-function askAssistant(q){
+async function askAssistant(q){
  const raw=String(q||"").trim(),c=norm(raw);$("voiceTranscript").textContent=raw;
  if(!rows.length){say("Data belum termuat. Silakan tekan Refresh Data.");return}
  const any=a=>a.some(x=>c.includes(x));
+ // Perintah export langsung menyiapkan file dari data Supabase yang sedang diizinkan RLS.
+ if(/^(export|export excel|download data|unduh laporan|export seluruh progres)$/i.test(raw)){
+   exportRows(rows,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx");say(`File Excel dibuat dari ${rows.length} baris data yang dapat diakses.`);return;
+ }
+ if(/^export\s+/i.test(raw)){
+   const term=norm(raw.replace(/^export\s+/i,""));
+   const filtered=rows.filter(r=>[r.cab_name,r.gerai_name,r.activity_name,r.status,r.catatan,r.tindak_lanjut].some(v=>norm(v).includes(term)));
+   if(!filtered.length){say(`Tidak ada data ${term} untuk diekspor.`);return}
+   exportRows(filtered,`DATA_PROGRESS_${term.replace(/[^a-z0-9]+/gi,"_").toUpperCase()}.xlsx`);say(`${filtered.length} baris terkait ${term} diekspor.`);return;
+ }
+ if(any(["import","upload excel","masukkan data excel","perbarui data dari excel"])){
+   setPage("import");$("excelFile").click();say("Silakan pilih file Excel. Setelah dipilih, tekan Mulai Import untuk melihat preview.");return;
+ }
+ // Mode B: hanya update target tunggal setelah pengguna menyetujui dialog konfirmasi.
+ const changeMatch=raw.match(/(?:tolong\s+)?(?:ubah|ganti|update|rubah)\s+(.+?)\s+(?:menjadi|ke)\s+(.+)$/i);
+ if(changeMatch){
+   const fieldText=norm(changeMatch[1]),newText=changeMatch[2].trim();
+   const fieldMap=[["plan finish", "plan_finish"],["plan finish","plan_finish"],["plan start","plan_start"],["actual start","actual_start"],["actual finish","actual_finish"],["progress","progress_percent"],["progres","progress_percent"],["status","status"],["catatan","catatan"],["tindak lanjut","tindak_lanjut"]];
+   const field=fieldMap.find(([label])=>fieldText.includes(label));
+   if(!field&&/\bplan\b/i.test(fieldText)){say("Yang ingin diubah Plan Start atau Plan Finish? Saya belum mengubah data apa pun.");return}
+   const cabHit=cabs.find(x=>fieldText.includes(norm(x.cab_name)));
+   const actHit=activities.find(x=>fieldText.includes(norm(x.activity_name)));
+   const geraiHit=gerais.find(x=>fieldText.includes(norm(x.gerai_name)));
+   if(field&&canEdit){
+     let targets=rows.filter(r=>(!cabHit||r.cab_name===cabHit.cab_name)&&(!actHit||r.aktivitas_id===actHit.id)&&(!geraiHit||r.gerai_id===geraiHit.id));
+     if(targets.length!==1){say(targets.length?`Saya menemukan ${targets.length} record yang cocok. Tambahkan nama gerai atau aktivitas yang lebih spesifik; belum ada perubahan dilakukan.`:"Record target tidak ditemukan; belum ada perubahan dilakukan.");return}
+     const r=targets[0],col=field[1];let value=newText;
+     if(col.endsWith("_start")||col.endsWith("_finish")){const d=new Date(newText);if(!/^\d{4}-\d{2}-\d{2}$/.test(newText)){const m=newText.match(/^(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(20\d{2})$/i);const mm={januari:"01",februari:"02",maret:"03",april:"04",mei:"05",juni:"06",juli:"07",agustus:"08",september:"09",oktober:"10",november:"11",desember:"12"};if(!m){say("Format tanggal belum dikenali. Gunakan YYYY-MM-DD atau contoh 10 Desember 2026.");return}value=`${m[3]}-${mm[m[2].toLowerCase()]}-${m[1].padStart(2,"0")}`}}
+     if(col==="progress_percent"){value=Number(newText.replace("%","").replace(",","."));if(!Number.isFinite(value)||value<0||value>100){say("Progress harus berupa angka 0 sampai 100.");return}}
+     if(col==="status"&&!STATUSES.includes(value.toUpperCase())){say("Status tidak cocok dengan pilihan status yang tersedia.");return}
+     if(!confirm(`KONFIRMASI UPDATE\\nCAB: ${r.cab_name}\\nGerai: ${r.gerai_name}\\nAktivitas: ${r.activity_name}\\nKolom: ${col}\\nNilai lama: ${r[col]??"(kosong)"}\\nNilai baru: ${value}\\n\\nSimpan perubahan ke Supabase?`)){say("Perubahan dibatalkan. Data tidak diubah.");return}
+     const {data,error}=await db.from("progress_aktivitas").update({[col]:col==="status"?value.toUpperCase():value,updated_by:currentUser.id}).eq("id",r.id).select("id").maybeSingle();
+     if(error||!data){say("Update gagal atau belum dapat diverifikasi: "+(error?.message||"record tidak dikembalikan"));return}
+     await loadProgress();say("Perubahan berhasil dikonfirmasi oleh Supabase dan data telah dimuat ulang.");return;
+   }
+ }
+
  // Navigation requests must perform the requested action, not fall through to a generic summary.
  if(any(["dashboard","buka beranda","halaman utama","tampilkan beranda"])){
    setPage("dashboard");
@@ -228,6 +315,15 @@ function askAssistant(q){
  const year=c.match(/\b20\d{2}\b/);if(year)data=data.filter(r=>[r.plan_start,r.plan_finish,r.actual_start,r.actual_finish].some(d=>d&&String(d).startsWith(year[0])));
  const months={januari:"01",februari:"02",maret:"03",april:"04",mei:"05",juni:"06",juli:"07",agustus:"08",september:"09",oktober:"10",november:"11",desember:"12"};
  const month=Object.keys(months).find(m=>c.includes(m));if(month)data=data.filter(r=>[r.plan_start,r.plan_finish,r.actual_start,r.actual_finish].some(d=>d&&String(d).slice(5,7)===months[month]));
+ // RAB hanya dianggap ada jika istilah tersebut benar-benar ditemukan pada kolom sumber.
+ if(/^rab$/i.test(raw)){data=rows.filter(r=>[r.cab_name,r.gerai_name,r.activity_name,r.status,r.catatan,r.tindak_lanjut].some(v=>norm(v).includes("rab")));if(!data.length){say("Istilah RAB tidak ditemukan pada data yang diimpor ke Supabase.");$("assistantReport").innerHTML="";return}}
+ // Pencarian bebas lintas kolom data yang benar-benar tersedia, termasuk istilah seperti RAB.
+ const hasEntity=!!(cab||gerai||activity||status||year||month);
+ if(!hasEntity){
+   const stop=new Set(["tampilkan","tolong","berapa","jumlah","semua","seluruh","data","aktivitas","laporan","ringkasan","progress","progres","apa","yang","mana","dengan","untuk","dan","di","dari","rab"]);
+   const tokens=c.split(/\s+/).filter(t=>t.length>2&&!stop.has(t));
+   if(tokens.length){const matches=rows.filter(r=>tokens.some(t=>[r.cab_name,r.gerai_name,r.activity_name,r.status,r.catatan,r.tindak_lanjut].some(v=>norm(v).includes(t))));if(matches.length)data=matches;else if(c.includes("rab")){say("Istilah RAB tidak ditemukan pada kolom CAB, gerai, aktivitas, status, catatan, atau tindak lanjut yang tersedia di database.");$("assistantReport").innerHTML="";return}}
+ }
  if(!data.length){say("Tidak ditemukan data yang cocok. Periksa nama CAB, gerai, aktivitas, status, atau periode.");$("assistantReport").innerHTML="";return}
  const avg=list=>list.reduce((n,r)=>n+progressValue(r),0)/(list.length||1);
  const late=data.filter(r=>r.status==="TERLAMBAT"||delayDays(r)>0);
