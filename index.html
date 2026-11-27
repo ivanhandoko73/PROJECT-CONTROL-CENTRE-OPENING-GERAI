@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071326" />
+  <title>Project Control Centre Opening Gerai | SMART Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071326;--panel:#10233d;--panel2:#0b1b30;--line:rgba(167,195,230,.16);--muted:#91a6c2;--white:#f4f8ff;--cyan:#52d4df;--blue:#478cf2}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 18% 15%,rgba(44,112,202,.20),transparent 38%),radial-gradient(ellipse at 82% 80%,rgba(31,181,190,.12),transparent 34%),linear-gradient(135deg,#071326,#091a30 55%,#071326);overflow-x:hidden}
+    .shell{max-width:1440px;margin:auto;min-height:100vh;padding:34px 5.5%;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;gap:14px}
+    .logo{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 24px #0004}
+    .logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+    .brand{font:800 15px Manrope,sans-serif;letter-spacing:1.5px}.brand small{display:block;color:#7f9ab9;font:600 10px "DM Sans";letter-spacing:2px;margin-top:4px}
+    main{flex:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:7%;padding:58px 0}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#8eacd0;font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:26px}
+    .eyebrow:before{content:"";width:26px;height:1px;background:var(--cyan)}
+    h1{font:600 clamp(42px,5.4vw,76px)/1.08 Manrope,sans-serif;letter-spacing:-3.5px;margin:0 0 24px;max-width:650px}
+    h1 span{background:linear-gradient(90deg,#a7c9ff,#54d8df);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{color:#a2b4cc;font-size:16px;line-height:1.9;max-width:560px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:42px;max-width:590px}
+    .stat{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(17,39,66,.55)}
+    .stat strong{display:block;font:700 20px Manrope;color:#e9f3ff}.stat span{display:block;color:#819bb9;font-size:10px;letter-spacing:1.1px;margin-top:7px;text-transform:uppercase}
+    .login-wrap{max-width:490px;width:100%;justify-self:end}
+    .login-card{padding:42px;border:1px solid rgba(164,198,239,.2);border-radius:28px;background:linear-gradient(145deg,rgba(22,46,75,.94),rgba(10,27,48,.96));box-shadow:0 28px 80px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
+    .card-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#7fa8d7;text-transform:uppercase}
+    h2{font:700 30px Manrope;margin:14px 0 8px;letter-spacing:-1px}.sub{color:#94a9c3;font-size:13px;line-height:1.7;margin:0 0 30px}
+    label{display:block;font-size:12px;color:#c5d4e8;font-weight:600;margin:19px 0 9px}
+    input{width:100%;height:52px;border:1px solid rgba(157,187,222,.2);border-radius:12px;background:#081a2e;color:#f4f8ff;padding:0 15px;font:14px "DM Sans";outline:none;transition:.2s}
+    input:focus{border-color:#55b9e8;box-shadow:0 0 0 3px rgba(70,160,225,.12)}input::placeholder{color:#607a98}
+    .password{position:relative}.password input{padding-right:72px}.toggle{position:absolute;right:12px;top:0;height:52px;border:0;background:none;color:#83a9d3;font-size:11px;font-weight:700;cursor:pointer}
+    .options{display:flex;justify-content:space-between;align-items:center;margin:17px 0 25px;font-size:11px;color:#9eb1ca}
+    .remember{display:flex;align-items:center;gap:8px}.remember input{width:14px;height:14px;accent-color:#50b6e9}
+    .forgot{color:#8fc8ff;text-decoration:none}.forgot:hover{text-decoration:underline}
+    .submit{width:100%;height:53px;border:0;border-radius:12px;background:linear-gradient(100deg,#367fe9,#3bc3d0);color:white;font:700 13px "DM Sans";letter-spacing:.7px;cursor:pointer;box-shadow:0 12px 26px rgba(41,137,218,.22);transition:.2s}
+    .submit:hover{filter:brightness(1.08);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .message{display:none;margin-top:15px;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5}.message.show{display:block}.message.error{background:rgba(220,75,75,.12);color:#ffb8b8;border:1px solid rgba(220,75,75,.25)}.message.info{background:rgba(65,170,220,.12);color:#b9e8ff;border:1px solid rgba(65,170,220,.25)}
+    .secure{display:flex;align-items:center;justify-content:center;gap:12px;color:#617d9e;font-size:9px;letter-spacing:1.5px;margin-top:27px}.secure:before,.secure:after{content:"";height:1px;flex:1;background:var(--line)}
+    footer{display:flex;justify-content:space-between;gap:15px;color:#607a99;font-size:10px;padding:18px 0 4px;border-top:1px solid rgba(150,185,225,.1)}
+    @media(max-width:900px){.shell{padding:25px 6%}main{grid-template-columns:1fr;gap:42px;padding:55px 0}.login-wrap{justify-self:start;max-width:560px}.intro{max-width:650px}h1{max-width:700px}}
+    @media(max-width:520px){.shell{padding:20px 5%}.login-card{padding:28px 22px;border-radius:22px}h1{font-size:43px;letter-spacing:-2px}.intro{font-size:14px}.stats{gap:8px}.stat{padding:13px 10px}.stat strong{font-size:17px}.stat span{font-size:8px}.options{font-size:10px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo"><img src="LOGO SMART.png" alt="SMART Finance" onerror="this.style.display='none';this.parentElement.textContent='S';this.parentElement.style.color='#10233d';this.parentElement.style.font='800 24px Manrope'"></div>
+      <div class="brand">SMART FINANCE<small>PROJECT CONTROL CENTRE</small></div>
+    </header>
+    <main>
+      <section>
+        <div class="eyebrow">Opening Gerai Management</div>
+        <h1>Control every<br>step of your<br><span>next opening.</span></h1>
+        <p class="intro">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p>
+        <div class="stats">
+          <div class="stat"><strong>7 CAB</strong><span>Area operasional</span></div>
+          <div class="stat"><strong>15 Gerai</strong><span>Lokasi pembukaan</span></div>
+          <div class="stat"><strong>465</strong><span>Data aktivitas awal</span></div>
+        </div>
+      </section>
+      <section class="login-wrap">
+        <div class="login-card">
+          <div class="card-label">Secure workspace access</div>
+          <h2>Selamat datang.</h2>
+          <p class="sub">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</p>
+          <form id="loginForm">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" placeholder="nama@perusahaan.com" required>
+            <label for="password">Password</label>
+            <div class="password">
+              <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+              <button class="toggle" type="button" id="togglePassword">SHOW</button>
+            </div>
+            <div class="options">
+              <label class="remember"><input type="checkbox" id="remember"> Ingat saya</label>
+              <a class="forgot" href="#" id="forgotLink">Lupa password?</a>
+            </div>
+            <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
+            <div class="message" id="message" role="status"></div>
+          </form>
+          <div class="secure">SMART FINANCE • SECURE ACCESS</div>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2026 SMART Finance</span><span>PROJECT CONTROL CENTRE OPENING GERAI</span></footer>
+  </div>
+
+  <!-- Hubungkan Supabase Auth setelah URL project dan anon/publishable key dimasukkan. -->
+  <script>
+    const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_KEY";
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("togglePassword").addEventListener("click", () => {
+      const field = document.getElementById("password");
+      const show = field.type === "password";
+      field.type = show ? "text" : "password";
+      document.getElementById("togglePassword").textContent = show ? "HIDE" : "SHOW";
+    });
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message show " + type;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (SUPABASE_URL.startsWith("ISI_") || SUPABASE_ANON_KEY.startsWith("ISI_")) {
+        showMessage("Tampilan sudah siap. Tahap berikutnya adalah memasukkan Supabase Project URL dan anon/publishable key agar login aktif.", "info");
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "MEMPROSES...";
+      try {
+        const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: {"Content-Type":"application/json", "apikey":SUPABASE_ANON_KEY},
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.msg || result.message || result.error_description || "Email atau password tidak sesuai.");
+        localStorage.setItem("smart_finance_access_token", result.access_token);
+        localStorage.setItem("smart_finance_refresh_token", result.refresh_token);
+        showMessage("Login berhasil. Integrasi halaman dashboard akan dilanjutkan pada tahap berikutnya.", "info");
+      } catch (error) {
+        showMessage(error.message || "Login gagal. Periksa koneksi dan akun Anda.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SIGN IN";
+      }
+    });
+
+    document.getElementById("forgotLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      showMessage("Fitur reset password akan diaktifkan setelah konfigurasi Supabase Auth selesai.", "info");
+    });
+  </script>
+</body>
+</html>
