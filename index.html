@@ -1,136 +1,182 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071326">
-  <title>Project Control Centre Opening Gerai — SMART Finance</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root{--bg:#071326;--panel:#10243d;--line:#29435f;--text:#f3f7ff;--muted:#9eb2cc;--blue:#3987f5;--cyan:#36c5d2;--danger:#ff8585;--good:#6fe0b2}
-    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 10%,#14345a 0,transparent 42%),linear-gradient(135deg,#071326,#091a30 65%,#071326);color:var(--text);font-family:"DM Sans",sans-serif}
-    .wrap{max-width:1240px;margin:auto;padding:34px 5vw 22px;min-height:100vh;display:flex;flex-direction:column}
-    header{display:flex;align-items:center;gap:14px;font:800 15px Manrope,sans-serif;letter-spacing:.12em}
-    header img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff;padding:4px}
-    main{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;flex:1;padding:42px 0}
-    .eyebrow{font-size:11px;letter-spacing:.22em;color:#7fb9f5;font-weight:700;text-transform:uppercase}
-    h1{font:600 clamp(42px,6vw,76px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:22px 0}
-    h1 span{background:linear-gradient(90deg,#9cc8ff,#45d5d8);background-clip:text;color:transparent}
-    .intro{max-width:600px;color:#b5c7dc;line-height:1.9;font-size:16px}
-    .stats{display:flex;gap:12px;margin-top:42px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#10243d99;border-radius:16px;padding:18px 20px;min-width:145px}
-    .stat strong{display:block;font:800 21px Manrope}.stat small{color:#8fb5e3;font-size:10px;letter-spacing:.12em}
-    .login{background:linear-gradient(145deg,#142c49ed,#0d2038f2);border:1px solid #35516e;border-radius:28px;padding:42px;box-shadow:0 28px 80px #0005}
-    .login h2{font:700 30px Manrope;margin:12px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:28px}
-    label{display:block;font-size:12px;font-weight:700;color:#c4d3e6;margin:18px 0 9px}
-    input{width:100%;padding:16px;border-radius:12px;border:1px solid #304a67;background:#091a2d;color:#fff;font:500 14px "DM Sans";outline:none}
-    input:focus{border-color:#5bafff;box-shadow:0 0 0 3px #3987f533}
-    .pw{position:relative}.pw button{position:absolute;right:10px;top:9px;background:none;border:0;color:#8eb8e7;font-weight:700;cursor:pointer;padding:8px}
-    .options{display:flex;justify-content:space-between;align-items:center;margin:18px 0 24px;font-size:12px;color:#a9bfd9}.options label{display:flex;align-items:center;gap:8px;margin:0}.options input{width:auto}
-    .link{color:#91c4ff;cursor:pointer;background:none;border:0;font:600 12px "DM Sans"}
-    .submit{width:100%;border:0;border-radius:12px;padding:17px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:white;font-weight:800;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 30px #2589e533}
-    .submit:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:16px;padding:13px 14px;border-radius:11px;font-size:12px;line-height:1.6}.message.show{display:block}.message.error{background:#642d38;color:#ffd7dc;border:1px solid #a64c5c}.message.success{background:#123e3a;color:#c7ffeb;border:1px solid #287d6a}
-    .foot{border-top:1px solid #28415c;padding-top:18px;display:flex;justify-content:space-between;color:#7897bb;font-size:10px}
-    @media(max-width:850px){main{grid-template-columns:1fr;gap:30px;padding:38px 0}.intro{font-size:14px}.login{padding:28px}.wrap{padding:22px 6vw}.foot{gap:12px;flex-wrap:wrap}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>Project Control Centre Opening Gerai | SMART Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#071326;--side:#091a2e;--panel:#10243d;--panel2:#142d4b;--line:#29435f;--text:#f3f7ff;--muted:#9eb2cc;--blue:#3987f5;--cyan:#36c5d2;--green:#61d7a7;--red:#ff929e;--amber:#f2c36d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#14345a 0,transparent 40%),linear-gradient(135deg,#071326,#091a30 65%,#071326);color:var(--text);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loginScreen{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;padding:5vw 8vw}.brand{display:flex;align-items:center;gap:12px;font:800 13px Manrope;letter-spacing:.13em}.brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:10px;padding:4px}.eyebrow{color:#7fb9f5;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}h1{font:600 clamp(44px,6vw,78px)/1.03 Manrope;letter-spacing:-.055em;margin:24px 0}h1 span{background:linear-gradient(90deg,#9cc8ff,#45d5d8);background-clip:text;color:transparent}.lead{color:#b5c7dc;line-height:1.9;max-width:610px}.stats{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.stat,.kpi{border:1px solid var(--line);background:#10243d99;border-radius:15px;padding:16px 19px;min-width:130px}.stat strong,.kpi strong{display:block;font:800 21px Manrope}.stat small,.kpi small{color:#8fb5e3;font-size:10px;letter-spacing:.12em}
+.panel{background:linear-gradient(145deg,#142c49ed,#0d2038f2);border:1px solid #35516e;border-radius:24px;padding:34px;box-shadow:0 28px 80px #0005}h2{font:700 27px Manrope;margin:12px 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.7}label{display:block;font-size:12px;font-weight:700;color:#c4d3e6;margin:14px 0 7px}input,select,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #304a67;background:#091a2d;color:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#5bafff;box-shadow:0 0 0 3px #3987f533}textarea{min-height:75px;resize:vertical}.pw{position:relative}.pw button{position:absolute;right:7px;top:6px;background:none;border:0;color:#8eb8e7;font-weight:700;padding:7px}.options{display:flex;justify-content:space-between;align-items:center;margin:15px 0 20px;font-size:12px;color:#a9bfd9}.options label{display:flex;align-items:center;gap:7px;margin:0}.options input{width:auto}.primary{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:white;font-weight:800}.primary:disabled{opacity:.55}.secondary{border:1px solid #3b5877;background:#193653;color:#e3efff;border-radius:9px;padding:10px 13px;font-weight:700}.danger{border:1px solid #854652;background:#512a36;color:#ffdce0;border-radius:9px;padding:9px 12px}.message{display:none;margin-top:13px;padding:11px 13px;border-radius:9px;font-size:12px;line-height:1.6}.message.show{display:block}.error{background:#642d38;color:#ffd7dc;border:1px solid #a64c5c}.success{background:#123e3a;color:#c7ffeb;border:1px solid #287d6a}
+#app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:#08182b;border-right:1px solid #203954;padding:22px 15px;display:flex;flex-direction:column;gap:24px}.side-brand{padding:0 8px}.nav{display:grid;gap:7px}.nav button{display:flex;gap:11px;align-items:center;text-align:left;padding:12px 13px;border:1px solid transparent;background:transparent;color:#a9bfd9;border-radius:10px;font-weight:600;font-size:13px}.nav button.active,.nav button:hover{background:#173454;border-color:#345779;color:white}.nav .num{margin-left:auto;color:#7ea9d5;font-size:10px}.side-foot{margin-top:auto;border-top:1px solid #243c56;padding:16px 8px;color:#7f9cbd;font-size:11px;line-height:1.7}
+.main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #28415c;padding-bottom:18px}.top-title{font:700 17px Manrope}.userbox{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#28517b;display:grid;place-items:center;color:white;font-weight:800}.page{padding-top:25px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;margin-bottom:20px}.page-head h2{margin:0 0 5px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}.kpi{min-width:0;background:#10243ddd}.kpi strong{font-size:27px;margin:8px 0}.kpi small{display:block}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card{border:1px solid var(--line);background:#10243dcc;border-radius:16px;padding:19px;min-width:0}.card h3{font:700 15px Manrope;margin:0 0 9px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{width:auto;min-width:140px}.table-wrap{overflow:auto;border:1px solid #2a4562;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:920px;font-size:12px}th,td{padding:11px 12px;border-bottom:1px solid #243d58;text-align:left;white-space:nowrap}th{background:#172f4c;color:#a9c7e8;position:sticky;top:0}tr:hover td{background:#18345266}.tag{display:inline-block;border:1px solid #416487;border-radius:99px;padding:4px 8px;font-size:10px;color:#c1ddfa}.tag.green{border-color:#2d8067;color:#8ef0c4}.tag.red{border-color:#8d4652;color:#ffb4bc}.tag.amber{border-color:#876c3e;color:#f6d18a}.bar{height:7px;background:#233e5c;border-radius:99px;overflow:hidden;min-width:75px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#3987f5,#36c5d2)}.status-list{display:grid;gap:10px;margin-top:15px}.status-row{display:flex;justify-content:space-between;border-bottom:1px solid #29435f;padding:9px 0;font-size:12px}.chart{height:220px;width:100%}.priority-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.priority-card{border:1px solid var(--line);background:linear-gradient(145deg,#132c49,#0d2038);border-radius:16px;padding:21px}.priority-card .index{font:800 12px Manrope;color:#75b8ff;letter-spacing:.14em}.priority-card h3{font:700 18px Manrope;margin:9px 0}.priority-card p{font-size:12px;color:var(--muted);line-height:1.7}.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#10243d;border:1px solid #3b5b7c;border-radius:17px;padding:23px;box-shadow:0 30px 90px #0009}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.drop{border:1px dashed #5b83ac;border-radius:13px;padding:28px;text-align:center;background:#0c2037}.voice-box{border:1px solid #35516e;border-radius:14px;padding:18px;background:#0c2037}.voice-output{min-height:75px;color:#d5e6fb;line-height:1.7;font-size:13px;white-space:pre-wrap}.footer{margin-top:28px;border-top:1px solid #28415c;padding-top:14px;color:#6f8eaf;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:950px){#app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:10px 12px;gap:9px;border-right:0;border-bottom:1px solid #203954}.side-brand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.side-foot{display:none}.main{padding:18px 14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media(max-width:680px){#loginScreen{grid-template-columns:1fr;padding:25px 6vw;gap:25px}.panel{padding:24px}.priority-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.footer{gap:10px;flex-wrap:wrap}}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="LOGO SMART.png" alt="SMART Finance"><span>SMART FINANCE</span></header>
-  <main>
-    <section>
-      <div class="eyebrow">Opening Gerai Management</div>
-      <h1>PROJECT<br>CONTROL<br><span>OPENING GERAI</span></h1>
-      <p class="intro">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p>
-      <div class="stats">
-        <div class="stat"><strong>7 CAB</strong><small>AREA OPERASIONAL</small></div>
-        <div class="stat"><strong>15 Gerai</strong><small>LOKASI PEMBUKAAN</small></div>
-        <div class="stat"><strong>465</strong><small>DATA AKTIVITAS AWAL</small></div>
-      </div>
-    </section>
-    <section class="login">
-      <div class="eyebrow">Secure Workspace Access</div>
-      <h2>Selamat datang.</h2>
-      <div class="sub">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</div>
-      <form id="loginForm">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="username" placeholder="nama@perusahaan.com" required value="handvi@project.org">
-        <label for="password">Password</label>
-        <div class="pw"><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button type="button" id="togglePw">SHOW</button></div>
-        <div class="options"><label><input id="remember" type="checkbox"> Ingat saya</label><button class="link" type="button" id="resetBtn">Lupa password?</button></div>
-        <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
-        <div id="message" class="message" role="status"></div>
-      </form>
-      <div id="sessionPanel" class="message success" style="display:none"></div>
-    </section>
-  </main>
-  <footer class="foot"><span>© 2026 SMART Finance</span><span>PROJECT CONTROL CENTRE OPENING GERAI</span></footer>
+<section id="loginScreen">
+ <div><div class="brand"><img src="assets/logo-smart.png" alt="SMART"><span>SMART FINANCE</span></div><div class="eyebrow" style="margin-top:48px">Opening Gerai Management</div><h1>PROJECT<br>CONTROL<br><span>OPENING GERAI</span></h1><p class="lead">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p><div class="stats"><div class="stat"><strong>7 CAB</strong><small>AREA OPERASIONAL</small></div><div class="stat"><strong>15 Gerai</strong><small>LOKASI PEMBUKAAN</small></div><div class="stat"><strong>465</strong><small>DATA AKTIVITAS AWAL</small></div></div></div>
+ <div class="panel"><div class="eyebrow">Secure Workspace Access</div><h2>Selamat datang.</h2><p class="muted">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</p><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="email@perusahaan.com" required value="handvi@project.org"><label>Password</label><div class="pw"><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password"><button type="button" id="togglePw">SHOW</button></div><div class="options"><label><input id="remember" type="checkbox" checked> Ingat saya</label><button class="secondary" type="button" id="forgotBtn">Lupa password?</button></div><button class="primary" id="loginBtn" style="width:100%">SIGN IN</button><div id="loginMsg" class="message"></div></form></div>
+</section>
+<div id="app" class="hidden">
+ <aside class="sidebar"><div class="brand side-brand"><img src="assets/logo-smart.png" alt=""><span>SMART FINANCE</span></div>
+  <nav class="nav" id="nav">
+   <button data-page="dashboard" class="active">▦ Dashboard <span class="num">01</span></button>
+   <button data-page="monitoring">▤ Monitoring Data <span class="num">02</span></button>
+   <button data-page="import">⇧ Import / Export Excel <span class="num">03</span></button>
+   <button data-page="voice">◖ Voice Assistant <span class="num">04</span></button>
+  </nav><div class="side-foot">PROJECT CONTROL CENTRE<br>OPENING GERAI<br><span id="sideRole">Checking access…</span></div>
+ </aside>
+ <main class="main"><header class="topbar"><div><div class="eyebrow">SMART Finance · Opening Gerai</div><div class="top-title" id="topTitle">Dashboard</div></div><div class="userbox"><div class="avatar" id="avatar">S</div><div><strong id="userName">Pengguna</strong><br><span id="userRole">Role</span></div><button class="secondary" id="logoutBtn">Logout</button></div></header>
+ <section class="page" id="page-dashboard">
+  <div class="page-head"><div><h2>Dashboard Pembukaan Gerai</h2><div class="muted">Ringkasan progres seluruh CAB dan gerai berdasarkan data Supabase.</div></div><button class="secondary" id="refreshBtn">↻ Refresh Data</button></div>
+  <div class="kpis"><div class="kpi"><small>CAB</small><strong id="kCab">—</strong><small>Area operasional</small></div><div class="kpi"><small>GERAI</small><strong id="kGerai">—</strong><small>Lokasi pembukaan</small></div><div class="kpi"><small>AKTIVITAS</small><strong id="kActivity">—</strong><small>Record progres</small></div><div class="kpi"><small>RATA-RATA PROGRES</small><strong id="kProgress">—</strong><small>Persentase aktivitas</small></div></div>
+  <div class="grid2"><div class="card"><h3>Progres Aktivitas</h3><div class="muted">Distribusi jumlah record menurut status.</div><canvas id="statusChart" class="chart"></canvas></div><div class="card"><h3>Ringkasan Status</h3><div class="muted">Jumlah aktivitas dari data yang dapat diakses.</div><div class="status-list" id="statusSummary"></div></div></div>
+  <div class="card" style="margin-top:15px"><h3>Empat Prioritas Sistem</h3><div class="priority-grid" style="margin-top:15px"><div class="priority-card"><div class="index">PRIORITAS 01</div><h3>Dashboard & Analitik</h3><p>KPI, ringkasan status, dan grafik progres aktivitas.</p><span class="tag green">Aktif</span></div><div class="priority-card"><div class="index">PRIORITAS 02</div><h3>Monitoring & Input Data</h3><p>Pencarian, filter, tambah, ubah, dan hapus progres aktivitas sesuai hak akses.</p><span class="tag green">Aktif</span></div><div class="priority-card"><div class="index">PRIORITAS 03</div><h3>Import & Export Excel</h3><p>Impor data workbook dan unduh data progres ke format Excel.</p><span class="tag green">Aktif</span></div><div class="priority-card"><div class="index">PRIORITAS 04</div><h3>Voice Assistant</h3><p>Perintah suara berbahasa Indonesia untuk membaca ringkasan dan membantu navigasi.</p><span class="tag green">Aktif</span></div></div></div>
+ </section>
+ <section class="page hidden" id="page-monitoring">
+  <div class="page-head"><div><h2>Monitoring & Input Data</h2><div class="muted">Kelola progres aktivitas. Perubahan dibatasi oleh kebijakan akses Supabase.</div></div><button class="primary" id="addBtn">＋ Tambah Aktivitas</button></div>
+  <div class="toolbar"><input id="searchInput" placeholder="Cari gerai / aktivitas / catatan…"><select id="cabFilter"><option value="">Semua CAB</option></select><select id="statusFilter"><option value="">Semua Status</option><option>BELUM DIKERJAKAN</option><option>ON PROGRESS</option><option>SELESAI SESUAI PLAN</option><option>SELESAI TIDAK SESUAI PLAN</option><option>TERLAMBAT</option><option>HOLD / KENDALA</option></select><button class="secondary" id="clearFilter">Reset</button></div>
+  <div class="muted" id="tableCount" style="margin-bottom:9px">Memuat data…</div><div class="table-wrap"><table><thead><tr><th>CAB</th><th>NAMA GERAI</th><th>AKTIVITAS / PARAMETER</th><th>PLAN START</th><th>PLAN FINISH</th><th>ACTUAL START</th><th>ACTUAL FINISH</th><th>PROGRESS</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="progressBody"><tr><td colspan="10">Memuat…</td></tr></tbody></table></div>
+ </section>
+ <section class="page hidden" id="page-import">
+  <div class="page-head"><div><h2>Import / Export Excel</h2><div class="muted">Format kolom mengikuti file sumber DATA PROGRESS pada sheet DTB_PROGRESS.</div></div></div>
+  <div class="grid2"><div class="card"><h3>Import Excel</h3><p class="muted">Pilih file .xlsx atau .xls. Sistem mencocokkan CAB, NAMA GERAI, dan AKTIVITAS / PARAMETER dengan master data Supabase. Data aktivitas yang cocok akan diperbarui berdasarkan pasangan gerai + aktivitas.</p><div class="drop"><input type="file" id="excelFile" accept=".xlsx,.xls,.csv"><p class="muted">Pilih file Excel dari komputer Anda.</p></div><div class="toolbar"><button class="primary" id="importBtn">Mulai Import</button><button class="secondary" id="templateBtn">Unduh Template</button></div><div id="importMsg" class="message"></div></div>
+  <div class="card"><h3>Export Excel</h3><p class="muted">Unduh seluruh data progres yang dapat diakses oleh akun Anda, termasuk nama CAB, gerai, aktivitas, tanggal rencana, tanggal aktual, progres, catatan, tindak lanjut, dan status.</p><button class="primary" id="exportBtn">⇩ Export Semua Data</button><div id="exportMsg" class="message"></div><p class="muted" style="margin-top:17px">Catatan: akses data tetap mengikuti Row Level Security (RLS) Supabase. File ekspor hanya berisi baris yang diizinkan untuk akun yang sedang login.</p></div></div>
+ </section>
+ <section class="page hidden" id="page-voice">
+  <div class="page-head"><div><h2>Voice Assistant</h2><div class="muted">Asisten suara sederhana dalam Bahasa Indonesia untuk membantu membaca ringkasan dan berpindah menu.</div></div></div>
+  <div class="voice-box"><div class="toolbar"><button class="primary" id="listenBtn">🎙 Mulai Bicara</button><button class="secondary" id="stopVoiceBtn">Hentikan Suara</button></div><div class="muted">Contoh perintah: “Buka dashboard”, “Buka monitoring”, “Berapa jumlah aktivitas?”, “Berapa aktivitas terlambat?”, “Bacakan ringkasan”.</div><hr style="border-color:#29435f;margin:17px 0"><div class="eyebrow">Hasil pengenalan suara</div><div class="voice-output" id="voiceTranscript">Belum ada perintah suara.</div><div class="eyebrow" style="margin-top:15px">Respons asisten</div><div class="voice-output" id="voiceResponse">Saya siap membantu.</div></div>
+ </section>
+ <div class="footer"><span>© 2026 SMART Finance</span><span>PROJECT CONTROL CENTRE OPENING GERAI</span></div>
+ </main>
 </div>
+<div id="editModal" class="modal-back hidden"><div class="modal"><div class="page-head"><div><h2 id="modalTitle">Tambah Aktivitas</h2><div class="muted">Isi data aktivitas pembukaan gerai.</div></div><button class="secondary" id="closeModal">Tutup</button></div><form id="editForm"><input type="hidden" id="rowId"><div class="form-grid">
+<div><label>CAB</label><select id="fCab" required></select></div><div><label>Nama Gerai</label><select id="fGerai" required></select></div>
+<div><label>Aktivitas / Parameter</label><select id="fActivity" required></select></div><div><label>Timeline (hari)</label><input id="fTimeline" type="number" min="0"></div>
+<div><label>Plan Start</label><input id="fPlanStart" type="date"></div><div><label>Plan Finish</label><input id="fPlanFinish" type="date"></div>
+<div><label>Actual Start</label><input id="fActualStart" type="date"></div><div><label>Actual Finish</label><input id="fActualFinish" type="date"></div>
+<div><label>Progress (%)</label><input id="fProgress" type="number" min="0" max="100" step=".01" value="0"></div><div><label>Status</label><select id="fStatus"><option>BELUM DIKERJAKAN</option><option>ON PROGRESS</option><option>SELESAI SESUAI PLAN</option><option>SELESAI TIDAK SESUAI PLAN</option><option>TERLAMBAT</option><option>HOLD / KENDALA</option></select></div>
+<div style="grid-column:1/-1"><label>Catatan</label><textarea id="fNotes"></textarea></div><div style="grid-column:1/-1"><label>Tindak Lanjut</label><textarea id="fFollowup"></textarea></div>
+</div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Batal</button><button type="submit" class="primary" id="saveRowBtn">Simpan Data</button></div><div id="formMsg" class="message"></div></form></div></div>
 <script>
 (() => {
-  const SUPABASE_URL = "https://opbtmzhteepofqgeapzy.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AEy4JBaYvqQdOheqY5cICg_O7qxqa5i";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const form = document.getElementById("loginForm");
-  const message = document.getElementById("message");
-  const submit = document.getElementById("submitBtn");
-  const showMessage = (text, type="error") => {
-    message.textContent = text;
-    message.className = "message show " + type;
-  };
-  document.getElementById("togglePw").addEventListener("click", () => {
-    const field = document.getElementById("password");
-    const reveal = field.type === "password";
-    field.type = reveal ? "text" : "password";
-    document.getElementById("togglePw").textContent = reveal ? "HIDE" : "SHOW";
-  });
-  document.getElementById("resetBtn").addEventListener("click", async () => {
-    const email = document.getElementById("email").value.trim();
-    if (!email) return showMessage("Masukkan email terlebih dahulu untuk menerima tautan reset password.");
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + window.location.pathname
-    });
-    if (error) return showMessage("Gagal mengirim reset password: " + error.message);
-    showMessage("Jika email terdaftar, tautan reset password akan dikirim ke inbox Anda.", "success");
-  });
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    submit.disabled = true;
-    submit.textContent = "MEMERIKSA AKUN...";
-    message.className = "message";
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
-    if (error) {
-      showMessage("Login gagal: " + error.message + ". Pastikan email dan password benar serta akun sudah aktif.");
-      submit.disabled = false;
-      submit.textContent = "SIGN IN";
-      return;
-    }
-    const user = data.user;
-    const [{ data: profile, error: profileError }, { data: access, error: accessError }] = await Promise.all([
-      client.from("profiles").select("full_name, email, role, cab_access, is_active").eq("id", user.id).maybeSingle(),
-      client.from("user_access").select("role, approved_at").eq("user_id", user.id).maybeSingle()
-    ]);
-    if (profileError || accessError) {
-      showMessage("Autentikasi berhasil, tetapi data profil/akses belum dapat dibaca. Periksa RLS dan kebijakan SELECT untuk profiles serta user_access. Detail: " + (profileError?.message || accessError?.message));
-      submit.disabled = false;
-      submit.textContent = "SIGN IN";
-      return;
-    }
-    if (!profile || profile.is_active === false || !access || !["admin","editor","viewer"].includes(access.role)) {
-      await client.auth.signOut();
-      showMessage("Akun berhasil diautentikasi, tetapi belum memiliki akses aplikasi yang aktif. Hubungi Super Admin.");
-      submit.disabled = false;
-      submit.textContent = "SIGN IN";
-      return;
-    }
-    showMessage("Login Supabase berhasil. Profil: " + (profile.full_name || user.email) + " | Role: " + profile.role + " | Hak akses: " + access.role + ". Tahap dashboard dan fitur aplikasi akan disambungkan berikutnya.", "success");
-    submit.textContent = "LOGIN BERHASIL";
-  });
+const SUPABASE_URL="https://opbtmzhteepofqgeapzy.supabase.co";
+const SUPABASE_KEY="sb_publishable_AEy4JBaYvqQdOheqY5cICg_O7qxqa5i";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let currentUser=null,profile=null,access=null,rows=[],cabs=[],gerais=[],activities=[],canEdit=false,chart=null;
+const STATUSES=["BELUM DIKERJAKAN","ON PROGRESS","SELESAI SESUAI PLAN","SELESAI TIDAK SESUAI PLAN","TERLAMBAT","HOLD / KENDALA"];
+function showMsg(el,text,type="error"){el.textContent=text;el.className="message show "+type}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmtDate(v){return v?String(v).slice(0,10):"—"}
+function roleName(){return profile?.role||access?.role||"viewer"}
+function showApp(){ $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");}
+function showLogin(){ $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
+function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+name).classList.remove("hidden");document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("topTitle").textContent=({dashboard:"Dashboard",monitoring:"Monitoring & Input Data",import:"Import / Export Excel",voice:"Voice Assistant"})[name];if(name==="monitoring")renderTable();}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+function canAccessRole(){return profile&&profile.is_active!==false&&access&&["admin","editor","viewer"].includes(access.role)}
+async function getProfile(user){
+ const [p,a]=await Promise.all([db.from("profiles").select("id,full_name,email,role,cab_access,is_active").eq("id",user.id).maybeSingle(),db.from("user_access").select("role,approved_at").eq("user_id",user.id).maybeSingle()]);
+ if(p.error)throw Error("Gagal membaca profiles: "+p.error.message);if(a.error)throw Error("Gagal membaca user_access: "+a.error.message);
+ if(!p.data||!a.data)throw Error("Login berhasil tetapi profil/hak akses belum ditemukan. Periksa profiles dan user_access.");
+ profile=p.data;access=a.data;if(!canAccessRole())throw Error("Akun belum aktif atau belum disetujui oleh Super Admin.");
+ canEdit=["super_admin","admin"].includes(profile.role)&&["admin","editor"].includes(access.role);
+}
+async function loadMasters(){
+ const [c,g,a]=await Promise.all([db.from("cab_master").select("id,cab_code,cab_name").eq("is_active",true).order("cab_name"),db.from("gerai_master").select("id,cab_id,gerai_code,gerai_name").eq("is_active",true).order("gerai_name"),db.from("aktivitas_master").select("id,activity_code,activity_name,default_timeline,sequence_number").eq("is_active",true).order("sequence_number")]);
+ if(c.error)throw Error("CAB master: "+c.error.message);if(g.error)throw Error("Gerai master: "+g.error.message);if(a.error)throw Error("Aktivitas master: "+a.error.message);
+ cabs=c.data||[];gerais=g.data||[];activities=a.data||[];
+}
+async function loadProgress(){
+ const [pr,g,c,a]=await Promise.all([db.from("progress_aktivitas").select("*").order("source_excel_id",{ascending:true}),db.from("gerai_master").select("id,gerai_name,cab_id"),db.from("cab_master").select("id,cab_name"),db.from("aktivitas_master").select("id,activity_name")]);
+ if(pr.error)throw Error("Gagal membaca progress_aktivitas: "+pr.error.message);
+ const gm=new Map((g.data||[]).map(x=>[x.id,x])),cm=new Map((c.data||[]).map(x=>[x.id,x])),am=new Map((a.data||[]).map(x=>[x.id,x]));
+ rows=(pr.data||[]).map(r=>{const gr=gm.get(r.gerai_id),cb=gr&&cm.get(gr.cab_id),ac=am.get(r.aktivitas_id);return {...r,gerai_name:gr?.gerai_name||"(Gerai tidak ditemukan)",cab_name:cb?.cab_name||"(CAB)",activity_name:ac?.activity_name||"(Aktivitas)"};});
+ renderDashboard();renderTable();
+}
+function renderDashboard(){
+ $("kCab").textContent=cabs.length;$("kGerai").textContent=gerais.length;$("kActivity").textContent=rows.length;
+ const avg=rows.length?rows.reduce((s,r)=>s+Number(r.progress_percent||0),0)/rows.length:0;$("kProgress").textContent=avg.toFixed(1)+"%";
+ const counts={};rows.forEach(r=>{const s=r.status||"TANPA STATUS";counts[s]=(counts[s]||0)+1});
+ $("statusSummary").innerHTML=STATUSES.map(s=>`<div class="status-row"><span>${esc(s)}</span><strong>${counts[s]||0}</strong></div>`).join("");
+ drawChart(counts);
+}
+function drawChart(counts){
+ const cv=$("statusChart"),ctx=cv.getContext("2d"),dpr=window.devicePixelRatio||1,w=cv.clientWidth||500,h=220;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const labels=STATUSES,vals=labels.map(s=>counts[s]||0),max=Math.max(1,...vals),left=12,top=10,bottom=28,barW=Math.max(12,(w-left-10)/labels.length-12),gap=12;
+ labels.forEach((s,i)=>{const x=left+i*(barW+gap),bh=(h-top-bottom)*(vals[i]/max);ctx.fillStyle="#263f5c";ctx.fillRect(x,top,barW,h-top-bottom);ctx.fillStyle=i===2||i===3?"#61d7a7":i===4?"#ff929e":"#3987f5";ctx.fillRect(x,h-bottom-bh,barW,bh);ctx.fillStyle="#b8cbe1";ctx.font="10px DM Sans";ctx.textAlign="center";ctx.fillText(String(vals[i]),x+barW/2,h-bottom-bh-5);ctx.save();ctx.translate(x+barW/2,h-8);ctx.rotate(-.48);ctx.fillText(["Belum","Proses","Sesuai","Tidak sesuai","Terlambat","Hold"][i],0,0);ctx.restore();});
+}
+function renderTable(){
+ const q=$("searchInput").value.toLowerCase(),cab=$("cabFilter").value,st=$("statusFilter").value;
+ const filtered=rows.filter(r=>(!cab||r.cab_name===cab)&&(!st||r.status===st)&&(!q||[r.cab_name,r.gerai_name,r.activity_name,r.catatan,r.tindak_lanjut].join(" ").toLowerCase().includes(q)));
+ $("tableCount").textContent=`Menampilkan ${filtered.length} dari ${rows.length} aktivitas`;
+ $("progressBody").innerHTML=filtered.map(r=>`<tr><td>${esc(r.cab_name)}</td><td>${esc(r.gerai_name)}</td><td>${esc(r.activity_name)}</td><td>${fmtDate(r.plan_start)}</td><td>${fmtDate(r.plan_finish)}</td><td>${fmtDate(r.actual_start)}</td><td>${fmtDate(r.actual_finish)}</td><td><div>${Number(r.progress_percent||0).toFixed(1)}%</div><div class="bar"><span style="width:${Math.max(0,Math.min(100,Number(r.progress_percent||0)))}%"></span></div></td><td>${statusTag(r.status)}</td><td>${canEdit?`<button class="secondary" data-edit="${r.id}">Edit</button> <button class="danger" data-delete="${r.id}">Hapus</button>`:"<span class='muted'>Read only</span>"}</td></tr>`).join("")||'<tr><td colspan="10">Tidak ada data sesuai filter.</td></tr>';
+}
+function statusTag(s){const cl=(s||"").includes("SELESAI")?"green":s==="TERLAMBAT"?"red":s==="HOLD / KENDALA"?"amber":"";return `<span class="tag ${cl}">${esc(s||"—")}</span>`}
+function fillSelectors(){
+ $("cabFilter").innerHTML='<option value="">Semua CAB</option>'+cabs.map(c=>`<option>${esc(c.cab_name)}</option>`).join("");
+ $("fCab").innerHTML=cabs.map(c=>`<option value="${c.id}">${esc(c.cab_name)}</option>`).join("");
+ $("fActivity").innerHTML=activities.map(a=>`<option value="${a.id}">${esc(a.activity_name)}</option>`).join("");
+ updateGeraiOptions();
+}
+function updateGeraiOptions(selected){const cabId=$("fCab").value;const list=gerais.filter(g=>g.cab_id===cabId);$("fGerai").innerHTML=list.map(g=>`<option value="${g.id}">${esc(g.gerai_name)}</option>`).join("");if(selected)$("fGerai").value=selected}
+$("fCab").addEventListener("change",()=>updateGeraiOptions());
+function openModal(r=null){
+ if(!canEdit){alert("Akun Anda hanya memiliki akses lihat.");return}
+ $("editForm").reset();$("rowId").value=r?.id||"";$("modalTitle").textContent=r?"Ubah Aktivitas":"Tambah Aktivitas";
+ if(r){const gr=gerais.find(g=>g.id===r.gerai_id);$("fCab").value=gr?.cab_id||cabs[0]?.id;updateGeraiOptions(r.gerai_id);$("fActivity").value=r.aktivitas_id;$("fTimeline").value=r.timeline??"";$("fPlanStart").value=r.plan_start||"";$("fPlanFinish").value=r.plan_finish||"";$("fActualStart").value=r.actual_start||"";$("fActualFinish").value=r.actual_finish||"";$("fProgress").value=r.progress_percent??0;$("fStatus").value=r.status||STATUSES[0];$("fNotes").value=r.catatan||"";$("fFollowup").value=r.tindak_lanjut||"";}else{if(cabs.length)$("fCab").value=cabs[0].id;updateGeraiOptions();if(activities.length)$("fActivity").value=activities[0].id;}
+ $("formMsg").className="message";$("editModal").classList.remove("hidden");
+}
+function closeModal(){$("editModal").classList.add("hidden")}
+$("addBtn").addEventListener("click",()=>openModal());$("closeModal").addEventListener("click",closeModal);$("cancelModal").addEventListener("click",closeModal);
+$("progressBody").addEventListener("click",async e=>{const eb=e.target.closest("[data-edit]");if(eb){openModal(rows.find(r=>r.id===eb.dataset.edit));return}const dbt=e.target.closest("[data-delete]");if(dbt){const r=rows.find(x=>x.id===dbt.dataset.delete);if(!confirm(`Hapus aktivitas "${r.activity_name}" untuk ${r.gerai_name}?`))return;const {error}=await db.from("progress_aktivitas").delete().eq("id",r.id);if(error)alert("Gagal hapus: "+error.message);else{await loadProgress();}}});
+$("editForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("saveRowBtn");b.disabled=true;const payload={gerai_id:$("fGerai").value,aktivitas_id:$("fActivity").value,timeline:$("fTimeline").value?Number($("fTimeline").value):null,plan_start:$("fPlanStart").value||null,plan_finish:$("fPlanFinish").value||null,actual_start:$("fActualStart").value||null,actual_finish:$("fActualFinish").value||null,progress_percent:Number($("fProgress").value||0),status:$("fStatus").value,catatan:$("fNotes").value||null,tindak_lanjut:$("fFollowup").value||null,updated_by:currentUser.id};if(!payload.actual_start&&!payload.actual_finish&&payload.progress_percent===0&&payload.status==="BELUM DIKERJAKAN"){}const id=$("rowId").value;let res;if(id)res=await db.from("progress_aktivitas").update(payload).eq("id",id);else res=await db.from("progress_aktivitas").insert({...payload,created_by:currentUser.id});b.disabled=false;if(res.error){showMsg($("formMsg"),"Gagal menyimpan: "+res.error.message);return}closeModal();await loadProgress();});
+$("searchInput").addEventListener("input",renderTable);$("cabFilter").addEventListener("change",renderTable);$("statusFilter").addEventListener("change",renderTable);$("clearFilter").addEventListener("click",()=>{$("searchInput").value="";$("cabFilter").value="";$("statusFilter").value="";renderTable()});
+async function refreshAll(){await loadMasters();fillSelectors();await loadProgress()}
+async function enterApp(user){currentUser=user;try{await getProfile(user);await refreshAll();$("userName").textContent=profile.full_name||user.email;$("userRole").textContent=roleName()+" · "+access.role;$("sideRole").textContent="Role: "+roleName()+" / "+access.role;$("avatar").textContent=(profile.full_name||user.email||"S").charAt(0).toUpperCase();showApp();setPage("dashboard");}catch(e){await db.auth.signOut();showLogin();showMsg($("loginMsg"),e.message)}}
+$("togglePw").addEventListener("click",()=>{const x=$("password"),show=x.type==="password";x.type=show?"text":"password";$("togglePw").textContent=show?"HIDE":"SHOW"});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginBtn");b.disabled=true;b.textContent="MEMERIKSA...";$("loginMsg").className="message";const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)showMsg($("loginMsg"),"Login gagal: "+error.message);else await enterApp(data.user);b.disabled=false;b.textContent="SIGN IN"});
+$("forgotBtn").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){showMsg($("loginMsg"),"Isi email terlebih dahulu.");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});if(error)showMsg($("loginMsg"),error.message);else showMsg($("loginMsg"),"Jika email terdaftar, tautan reset telah dikirim.","success")});
+$("logoutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error)alert(error.message);else{currentUser=null;showLogin()}});
+$("refreshBtn").addEventListener("click",async()=>{try{await refreshAll()}catch(e){alert(e.message)}});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){showLogin()}else if(event==="SIGNED_IN"&&session?.user){setTimeout(()=>{if($("app").classList.contains("hidden"))enterApp(session.user)},0)}});
+db.auth.getSession().then(({data,error})=>{if(error)showMsg($("loginMsg"),error.message);else if(data.session?.user)enterApp(data.session.user)});
+
+// Excel import/export
+function val(o,...keys){for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]}return ""}
+function norm(s){return String(s??"").trim().toLowerCase().replace(/\s+/g," ")}
+function excelDate(v){if(!v)return null;if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==="number"){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,"0")}-${String(d.d).padStart(2,"0")}`}const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);if(m)return `${m[3].length===2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;return null}
+$("importBtn").addEventListener("click",async()=>{
+ const file=$("excelFile").files[0];if(!file){showMsg($("importMsg"),"Pilih file Excel terlebih dahulu.");return}if(!canEdit){showMsg($("importMsg"),"Akun Anda tidak memiliki hak import.");return}
+ const btn=$("importBtn");btn.disabled=true;showMsg($("importMsg"),"Membaca file dan mencocokkan master data…","success");
+ try{
+  const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array",cellDates:true});const sheet=wb.Sheets["DTB_PROGRESS"]||wb.Sheets[wb.SheetNames[0]];const raw=XLSX.utils.sheet_to_json(sheet,{defval:""});if(!raw.length)throw Error("Sheet tidak memiliki baris data.");
+  const cabMap=new Map(cabs.map(x=>[norm(x.cab_name),x]));const geraiMap=new Map(gerais.map(x=>[norm(x.gerai_name),x]));const actMap=new Map(activities.map(x=>[norm(x.activity_name),x]));
+  const batch=[],issues=[];for(let i=0;i<raw.length;i++){const o=raw[i],cabName=val(o,"CAB","Cab"),geraiName=val(o,"NAMA GERAI","Nama Gerai"),actName=val(o,"AKTIVITAS / PARAMETER","AKTIVITAS/PARAMETER","Aktivitas / Parameter");if(!cabName&&!geraiName&&!actName)continue;const cab=cabMap.get(norm(cabName)),gerai=geraiMap.get(norm(geraiName)),act=actMap.get(norm(actName));if(!cab||!gerai||!act||gerai.cab_id!==cab.id){issues.push(`Baris ${i+2}: master CAB/gerai/aktivitas tidak cocok (${cabName} / ${geraiName} / ${actName})`);continue}
+   const astart=excelDate(val(o,"ACTUAL START","Actual Start")), afin=excelDate(val(o,"ACTUAL FINISH","Actual Finish"));let pct=val(o,"% PROGRESS","PROGRESS","progress_percent");if(pct==="")pct=((astart?1:0)+(afin?1:0))*50;else{pct=Number(String(pct).replace("%","").replace(",","."));if(pct<=1&&String(val(o,"% PROGRESS")).includes("%"))pct*=100;}pct=Math.max(0,Math.min(100,Number(pct)||0));
+   const status=String(val(o,"STATUS","Status")||"BELUM DIKERJAKAN").trim().toUpperCase();batch.push({source_excel_id:Number(val(o,"ID","source_excel_id"))||null,gerai_id:gerai.id,aktivitas_id:act.id,timeline:Number(val(o,"TIMELINE","Timeline"))||null,plan_start:excelDate(val(o,"PLAN START","Plan Start")),plan_finish:excelDate(val(o,"PLAN FINISH","Plan Finish")),actual_start:astart,actual_finish:afin,progress_percent:pct,catatan:String(val(o,"CATATAN","Catatan")||"")||null,tindak_lanjut:String(val(o,"TINDAK LANJUT","Tindak Lanjut")||"")||null,status:STATUSES.includes(status)?status:"BELUM DIKERJAKAN",updated_by:currentUser.id});
+  }
+  if(!batch.length)throw Error("Tidak ada baris valid. Periksa kecocokan nama master data.");
+  let success=0;for(let i=0;i<batch.length;i+=100){const part=batch.slice(i,i+100);const {error}=await db.from("progress_aktivitas").upsert(part,{onConflict:"gerai_id,aktivitas_id"});if(error)throw Error(`Gagal pada batch ${Math.floor(i/100)+1}: ${error.message}`);success+=part.length;}
+  await refreshAll();const summary=`Import selesai: ${success} baris diproses. ${issues.length} baris dilewati karena master data tidak cocok.`+(issues.length?"\nContoh: "+issues.slice(0,5).join(" | "):"");showMsg($("importMsg"),summary,"success");
+ }catch(e){showMsg($("importMsg"),e.message)}finally{btn.disabled=false}
+});
+$("exportBtn").addEventListener("click",()=>{if(!window.XLSX){showMsg($("exportMsg"),"Library Excel tidak termuat. Periksa koneksi internet.");return}const data=rows.map(r=>({ID:r.source_excel_id,CAB:r.cab_name,"NAMA GERAI":r.gerai_name,"AKTIVITAS / PARAMETER":r.activity_name,TIMELINE:r.timeline,"PLAN START":r.plan_start,"PLAN FINISH":r.plan_finish,"ACTUAL START":r.actual_start,"ACTUAL FINISH":r.actual_finish,"% PROGRESS":Number(r.progress_percent||0)/100,CATATAN:r.catatan,"TINDAK LANJUT":r.tindak_lanjut,STATUS:r.status}));const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx");showMsg($("exportMsg"),`${data.length} baris berhasil disiapkan untuk diunduh.`,"success")});
+$("templateBtn").addEventListener("click",()=>{const ws=XLSX.utils.aoa_to_sheet([["ID","CAB","NAMA GERAI","AKTIVITAS / PARAMETER","TIMELINE","PLAN START","PLAN FINISH","ACTUAL START","ACTUAL FINISH","% PROGRESS","CATATAN","TINDAK LANJUT","STATUS"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"TEMPLATE_IMPORT_PROGRESS_GERAI.xlsx")});
+
+// Voice assistant
+let recognition=null;
+function say(text){$("voiceResponse").textContent=text;if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=1;speechSynthesis.speak(u)}}
+function handleVoice(command){const c=norm(command);if(c.includes("dashboard")){setPage("dashboard");say("Membuka dashboard.");return}if(c.includes("monitor")||c.includes("data progres")||c.includes("aktivitas")){if(c.includes("berapa")||c.includes("jumlah")||c.includes("terlambat")||c.includes("ringkasan")){const late=rows.filter(r=>r.status==="TERLAMBAT").length,hold=rows.filter(r=>r.status==="HOLD / KENDALA").length,done=rows.filter(r=>String(r.status).startsWith("SELESAI")).length;const msg=`Total ${rows.length} aktivitas. ${done} aktivitas selesai, ${late} terlambat, dan ${hold} tertahan atau terkendala.`;say(msg)}else{setPage("monitoring");say("Membuka monitoring data.");}return}if(c.includes("import")||c.includes("export")){setPage("import");say("Membuka menu import dan export Excel.");return}if(c.includes("suara")||c.includes("asisten")){say("Saya adalah asisten Project Control Centre Opening Gerai.");return}if(c.includes("ringkasan")||c.includes("progres")||c.includes("berapa")){const avg=rows.length?rows.reduce((s,r)=>s+Number(r.progress_percent||0),0)/rows.length:0;say(`Saat ini terdapat ${cabs.length} CAB, ${gerais.length} gerai, ${rows.length} aktivitas, dengan rata-rata progres ${avg.toFixed(1)} persen.`);return}say("Maaf, perintah belum dikenali. Coba ucapkan buka dashboard, buka monitoring, buka import Excel, atau bacakan ringkasan.")}
+$("listenBtn").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say("Browser ini belum mendukung pengenalan suara. Gunakan Google Chrome versi terbaru.");return}recognition=new SR();recognition.lang="id-ID";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>$("voiceTranscript").textContent="Mendengarkan…";recognition.onresult=e=>{const text=e.results[0][0].transcript;$("voiceTranscript").textContent=text;handleVoice(text)};recognition.onerror=e=>say("Pengenalan suara gagal: "+e.error);recognition.start()});
+$("stopVoiceBtn").addEventListener("click",()=>{if(recognition)recognition.stop();if("speechSynthesis"in window)speechSynthesis.cancel();say("Suara dihentikan.")});
 })();
 </script>
-</body>
-</html>
+</body></html>
