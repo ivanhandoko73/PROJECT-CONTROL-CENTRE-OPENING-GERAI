@@ -1,150 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071326" />
-  <title>Project Control Centre Opening Gerai | SMART Finance</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <title>Project Control Centre Opening Gerai — SMART Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{--bg:#071326;--panel:#10233d;--panel2:#0b1b30;--line:rgba(167,195,230,.16);--muted:#91a6c2;--white:#f4f8ff;--cyan:#52d4df;--blue:#478cf2}
-    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
-    body{margin:0;min-height:100vh;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 18% 15%,rgba(44,112,202,.20),transparent 38%),radial-gradient(ellipse at 82% 80%,rgba(31,181,190,.12),transparent 34%),linear-gradient(135deg,#071326,#091a30 55%,#071326);overflow-x:hidden}
-    .shell{max-width:1440px;margin:auto;min-height:100vh;padding:34px 5.5%;display:flex;flex-direction:column}
-    header{display:flex;align-items:center;gap:14px}
-    .logo{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 24px #0004}
-    .logo img{width:100%;height:100%;object-fit:contain;padding:4px}
-    .brand{font:800 15px Manrope,sans-serif;letter-spacing:1.5px}.brand small{display:block;color:#7f9ab9;font:600 10px "DM Sans";letter-spacing:2px;margin-top:4px}
-    main{flex:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:7%;padding:58px 0}
-    .eyebrow{display:flex;align-items:center;gap:12px;color:#8eacd0;font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:26px}
-    .eyebrow:before{content:"";width:26px;height:1px;background:var(--cyan)}
-    h1{font:600 clamp(42px,5.4vw,76px)/1.08 Manrope,sans-serif;letter-spacing:-3.5px;margin:0 0 24px;max-width:650px}
-    h1 span{background:linear-gradient(90deg,#a7c9ff,#54d8df);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .intro{color:#a2b4cc;font-size:16px;line-height:1.9;max-width:560px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:42px;max-width:590px}
-    .stat{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(17,39,66,.55)}
-    .stat strong{display:block;font:700 20px Manrope;color:#e9f3ff}.stat span{display:block;color:#819bb9;font-size:10px;letter-spacing:1.1px;margin-top:7px;text-transform:uppercase}
-    .login-wrap{max-width:490px;width:100%;justify-self:end}
-    .login-card{padding:42px;border:1px solid rgba(164,198,239,.2);border-radius:28px;background:linear-gradient(145deg,rgba(22,46,75,.94),rgba(10,27,48,.96));box-shadow:0 28px 80px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
-    .card-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#7fa8d7;text-transform:uppercase}
-    h2{font:700 30px Manrope;margin:14px 0 8px;letter-spacing:-1px}.sub{color:#94a9c3;font-size:13px;line-height:1.7;margin:0 0 30px}
-    label{display:block;font-size:12px;color:#c5d4e8;font-weight:600;margin:19px 0 9px}
-    input{width:100%;height:52px;border:1px solid rgba(157,187,222,.2);border-radius:12px;background:#081a2e;color:#f4f8ff;padding:0 15px;font:14px "DM Sans";outline:none;transition:.2s}
-    input:focus{border-color:#55b9e8;box-shadow:0 0 0 3px rgba(70,160,225,.12)}input::placeholder{color:#607a98}
-    .password{position:relative}.password input{padding-right:72px}.toggle{position:absolute;right:12px;top:0;height:52px;border:0;background:none;color:#83a9d3;font-size:11px;font-weight:700;cursor:pointer}
-    .options{display:flex;justify-content:space-between;align-items:center;margin:17px 0 25px;font-size:11px;color:#9eb1ca}
-    .remember{display:flex;align-items:center;gap:8px}.remember input{width:14px;height:14px;accent-color:#50b6e9}
-    .forgot{color:#8fc8ff;text-decoration:none}.forgot:hover{text-decoration:underline}
-    .submit{width:100%;height:53px;border:0;border-radius:12px;background:linear-gradient(100deg,#367fe9,#3bc3d0);color:white;font:700 13px "DM Sans";letter-spacing:.7px;cursor:pointer;box-shadow:0 12px 26px rgba(41,137,218,.22);transition:.2s}
-    .submit:hover{filter:brightness(1.08);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
-    .message{display:none;margin-top:15px;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5}.message.show{display:block}.message.error{background:rgba(220,75,75,.12);color:#ffb8b8;border:1px solid rgba(220,75,75,.25)}.message.info{background:rgba(65,170,220,.12);color:#b9e8ff;border:1px solid rgba(65,170,220,.25)}
-    .secure{display:flex;align-items:center;justify-content:center;gap:12px;color:#617d9e;font-size:9px;letter-spacing:1.5px;margin-top:27px}.secure:before,.secure:after{content:"";height:1px;flex:1;background:var(--line)}
-    footer{display:flex;justify-content:space-between;gap:15px;color:#607a99;font-size:10px;padding:18px 0 4px;border-top:1px solid rgba(150,185,225,.1)}
-    @media(max-width:900px){.shell{padding:25px 6%}main{grid-template-columns:1fr;gap:42px;padding:55px 0}.login-wrap{justify-self:start;max-width:560px}.intro{max-width:650px}h1{max-width:700px}}
-    @media(max-width:520px){.shell{padding:20px 5%}.login-card{padding:28px 22px;border-radius:22px}h1{font-size:43px;letter-spacing:-2px}.intro{font-size:14px}.stats{gap:8px}.stat{padding:13px 10px}.stat strong{font-size:17px}.stat span{font-size:8px}.options{font-size:10px}footer{flex-direction:column}}
+    :root{--bg:#071326;--panel:#10243d;--line:#29435f;--text:#f3f7ff;--muted:#9eb2cc;--blue:#3987f5;--cyan:#36c5d2;--danger:#ff8585;--good:#6fe0b2}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 10%,#14345a 0,transparent 42%),linear-gradient(135deg,#071326,#091a30 65%,#071326);color:var(--text);font-family:"DM Sans",sans-serif}
+    .wrap{max-width:1240px;margin:auto;padding:34px 5vw 22px;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;gap:14px;font:800 15px Manrope,sans-serif;letter-spacing:.12em}
+    header img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff;padding:4px}
+    main{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;flex:1;padding:42px 0}
+    .eyebrow{font-size:11px;letter-spacing:.22em;color:#7fb9f5;font-weight:700;text-transform:uppercase}
+    h1{font:600 clamp(42px,6vw,76px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:22px 0}
+    h1 span{background:linear-gradient(90deg,#9cc8ff,#45d5d8);background-clip:text;color:transparent}
+    .intro{max-width:600px;color:#b5c7dc;line-height:1.9;font-size:16px}
+    .stats{display:flex;gap:12px;margin-top:42px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#10243d99;border-radius:16px;padding:18px 20px;min-width:145px}
+    .stat strong{display:block;font:800 21px Manrope}.stat small{color:#8fb5e3;font-size:10px;letter-spacing:.12em}
+    .login{background:linear-gradient(145deg,#142c49ed,#0d2038f2);border:1px solid #35516e;border-radius:28px;padding:42px;box-shadow:0 28px 80px #0005}
+    .login h2{font:700 30px Manrope;margin:12px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:28px}
+    label{display:block;font-size:12px;font-weight:700;color:#c4d3e6;margin:18px 0 9px}
+    input{width:100%;padding:16px;border-radius:12px;border:1px solid #304a67;background:#091a2d;color:#fff;font:500 14px "DM Sans";outline:none}
+    input:focus{border-color:#5bafff;box-shadow:0 0 0 3px #3987f533}
+    .pw{position:relative}.pw button{position:absolute;right:10px;top:9px;background:none;border:0;color:#8eb8e7;font-weight:700;cursor:pointer;padding:8px}
+    .options{display:flex;justify-content:space-between;align-items:center;margin:18px 0 24px;font-size:12px;color:#a9bfd9}.options label{display:flex;align-items:center;gap:8px;margin:0}.options input{width:auto}
+    .link{color:#91c4ff;cursor:pointer;background:none;border:0;font:600 12px "DM Sans"}
+    .submit{width:100%;border:0;border-radius:12px;padding:17px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:white;font-weight:800;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 30px #2589e533}
+    .submit:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:16px;padding:13px 14px;border-radius:11px;font-size:12px;line-height:1.6}.message.show{display:block}.message.error{background:#642d38;color:#ffd7dc;border:1px solid #a64c5c}.message.success{background:#123e3a;color:#c7ffeb;border:1px solid #287d6a}
+    .foot{border-top:1px solid #28415c;padding-top:18px;display:flex;justify-content:space-between;color:#7897bb;font-size:10px}
+    @media(max-width:850px){main{grid-template-columns:1fr;gap:30px;padding:38px 0}.intro{font-size:14px}.login{padding:28px}.wrap{padding:22px 6vw}.foot{gap:12px;flex-wrap:wrap}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div class="logo"><img src="LOGO SMART.png" alt="SMART Finance" onerror="this.style.display='none';this.parentElement.textContent='S';this.parentElement.style.color='#10233d';this.parentElement.style.font='800 24px Manrope'"></div>
-      <div class="brand">SMART FINANCE<small>PROJECT CONTROL CENTRE</small></div>
-    </header>
-    <main>
-      <section>
-        <div class="eyebrow">Opening Gerai Management</div>
-        <h1>PROJECT CONTROL OPENING GERAI<br>@Ivan H<br></h1>
-        <p class="intro">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p>
-        <div class="stats">
-          <div class="stat"><strong>7 CAB</strong><span>Area operasional</span></div>
-          <div class="stat"><strong>15 Gerai</strong><span>Lokasi pembukaan</span></div>
-          <div class="stat"><strong>465</strong><span>Data aktivitas awal</span></div>
-        </div>
-      </section>
-      <section class="login-wrap">
-        <div class="login-card">
-          <div class="card-label">Secure workspace access</div>
-          <h2>Selamat datang.</h2>
-          <p class="sub">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</p>
-          <form id="loginForm">
-            <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="username" placeholder="nama@perusahaan.com" required>
-            <label for="password">Password</label>
-            <div class="password">
-              <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
-              <button class="toggle" type="button" id="togglePassword">SHOW</button>
-            </div>
-            <div class="options">
-              <label class="remember"><input type="checkbox" id="remember"> Ingat saya</label>
-              <a class="forgot" href="#" id="forgotLink">Lupa password?</a>
-            </div>
-            <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
-            <div class="message" id="message" role="status"></div>
-          </form>
-          <div class="secure">SMART FINANCE • SECURE ACCESS</div>
-        </div>
-      </section>
-    </main>
-    <footer><span>© 2026 SMART Finance</span><span>PROJECT CONTROL CENTRE OPENING GERAI</span></footer>
-  </div>
-
-  <!-- Hubungkan Supabase Auth setelah URL project dan anon/publishable key dimasukkan. -->
-  <script>
-    const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_KEY";
-
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("message");
-    const submitBtn = document.getElementById("submitBtn");
-
-    document.getElementById("togglePassword").addEventListener("click", () => {
-      const field = document.getElementById("password");
-      const show = field.type === "password";
-      field.type = show ? "text" : "password";
-      document.getElementById("togglePassword").textContent = show ? "HIDE" : "SHOW";
+<div class="wrap">
+  <header><img src="LOGO SMART.png" alt="SMART Finance"><span>SMART FINANCE</span></header>
+  <main>
+    <section>
+      <div class="eyebrow">Opening Gerai Management</div>
+      <h1>PROJECT<br>CONTROL<br><span>OPENING GERAI</span></h1>
+      <p class="intro">Satu pusat kendali untuk memantau progres pembukaan gerai, mengelola aktivitas, melihat pencapaian setiap CAB, dan menjaga seluruh tindak lanjut tetap terarah.</p>
+      <div class="stats">
+        <div class="stat"><strong>7 CAB</strong><small>AREA OPERASIONAL</small></div>
+        <div class="stat"><strong>15 Gerai</strong><small>LOKASI PEMBUKAAN</small></div>
+        <div class="stat"><strong>465</strong><small>DATA AKTIVITAS AWAL</small></div>
+      </div>
+    </section>
+    <section class="login">
+      <div class="eyebrow">Secure Workspace Access</div>
+      <h2>Selamat datang.</h2>
+      <div class="sub">Masuk untuk melanjutkan ke Project Control Centre Opening Gerai.</div>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="nama@perusahaan.com" required value="handvi@project.org">
+        <label for="password">Password</label>
+        <div class="pw"><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button type="button" id="togglePw">SHOW</button></div>
+        <div class="options"><label><input id="remember" type="checkbox"> Ingat saya</label><button class="link" type="button" id="resetBtn">Lupa password?</button></div>
+        <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
+        <div id="message" class="message" role="status"></div>
+      </form>
+      <div id="sessionPanel" class="message success" style="display:none"></div>
+    </section>
+  </main>
+  <footer class="foot"><span>© 2026 SMART Finance</span><span>PROJECT CONTROL CENTRE OPENING GERAI</span></footer>
+</div>
+<script>
+(() => {
+  const SUPABASE_URL = "https://opbtmzhteepofqgeapzy.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AEy4JBaYvqQdOheqY5cICg_O7qxqa5i";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const form = document.getElementById("loginForm");
+  const message = document.getElementById("message");
+  const submit = document.getElementById("submitBtn");
+  const showMessage = (text, type="error") => {
+    message.textContent = text;
+    message.className = "message show " + type;
+  };
+  document.getElementById("togglePw").addEventListener("click", () => {
+    const field = document.getElementById("password");
+    const reveal = field.type === "password";
+    field.type = reveal ? "text" : "password";
+    document.getElementById("togglePw").textContent = reveal ? "HIDE" : "SHOW";
+  });
+  document.getElementById("resetBtn").addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    if (!email) return showMessage("Masukkan email terlebih dahulu untuk menerima tautan reset password.");
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
     });
-
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = "message show " + type;
+    if (error) return showMessage("Gagal mengirim reset password: " + error.message);
+    showMessage("Jika email terdaftar, tautan reset password akan dikirim ke inbox Anda.", "success");
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submit.disabled = true;
+    submit.textContent = "MEMERIKSA AKUN...";
+    message.className = "message";
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) {
+      showMessage("Login gagal: " + error.message + ". Pastikan email dan password benar serta akun sudah aktif.");
+      submit.disabled = false;
+      submit.textContent = "SIGN IN";
+      return;
     }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (SUPABASE_URL.startsWith("ISI_") || SUPABASE_ANON_KEY.startsWith("ISI_")) {
-        showMessage("Tampilan sudah siap. Tahap berikutnya adalah memasukkan Supabase Project URL dan anon/publishable key agar login aktif.", "info");
-        return;
-      }
-      submitBtn.disabled = true;
-      submitBtn.textContent = "MEMPROSES...";
-      try {
-        const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
-          method: "POST",
-          headers: {"Content-Type":"application/json", "apikey":SUPABASE_ANON_KEY},
-          body: JSON.stringify({
-            email: document.getElementById("email").value.trim(),
-            password: document.getElementById("password").value
-          })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.msg || result.message || result.error_description || "Email atau password tidak sesuai.");
-        localStorage.setItem("smart_finance_access_token", result.access_token);
-        localStorage.setItem("smart_finance_refresh_token", result.refresh_token);
-        showMessage("Login berhasil. Integrasi halaman dashboard akan dilanjutkan pada tahap berikutnya.", "info");
-      } catch (error) {
-        showMessage(error.message || "Login gagal. Periksa koneksi dan akun Anda.", "error");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "SIGN IN";
-      }
-    });
-
-    document.getElementById("forgotLink").addEventListener("click", (event) => {
-      event.preventDefault();
-      showMessage("Fitur reset password akan diaktifkan setelah konfigurasi Supabase Auth selesai.", "info");
-    });
-  </script>
+    const user = data.user;
+    const [{ data: profile, error: profileError }, { data: access, error: accessError }] = await Promise.all([
+      client.from("profiles").select("full_name, email, role, cab_access, is_active").eq("id", user.id).maybeSingle(),
+      client.from("user_access").select("role, approved_at").eq("user_id", user.id).maybeSingle()
+    ]);
+    if (profileError || accessError) {
+      showMessage("Autentikasi berhasil, tetapi data profil/akses belum dapat dibaca. Periksa RLS dan kebijakan SELECT untuk profiles serta user_access. Detail: " + (profileError?.message || accessError?.message));
+      submit.disabled = false;
+      submit.textContent = "SIGN IN";
+      return;
+    }
+    if (!profile || profile.is_active === false || !access || !["admin","editor","viewer"].includes(access.role)) {
+      await client.auth.signOut();
+      showMessage("Akun berhasil diautentikasi, tetapi belum memiliki akses aplikasi yang aktif. Hubungi Super Admin.");
+      submit.disabled = false;
+      submit.textContent = "SIGN IN";
+      return;
+    }
+    showMessage("Login Supabase berhasil. Profil: " + (profile.full_name || user.email) + " | Role: " + profile.role + " | Hak akses: " + access.role + ". Tahap dashboard dan fitur aplikasi akan disambungkan berikutnya.", "success");
+    submit.textContent = "LOGIN BERHASIL";
+  });
+})();
+</script>
 </body>
 </html>
