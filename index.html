@@ -80,6 +80,7 @@ const STATUSES=["BELUM DIKERJAKAN","ON PROGRESS","SELESAI SESUAI PLAN","SELESAI 
 function showMsg(el,text,type="error"){el.textContent=text;el.className="message show "+type}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmtDate(v){return v?String(v).slice(0,10):"—"}
+function progressValue(r){const v=Number(r?.progress_percent??0);return v>0&&v<=1?v*100:v;}
 function roleName(){return profile?.role||access?.role||"viewer"}
 function showApp(){ $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");}
 function showLogin(){ $("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
@@ -107,7 +108,7 @@ async function loadProgress(){
 }
 function renderDashboard(){
  $("kCab").textContent=cabs.length;$("kGerai").textContent=gerais.length;$("kActivity").textContent=rows.length;
- const avg=rows.length?rows.reduce((s,r)=>s+Number(r.progress_percent||0),0)/rows.length:0;$("kProgress").textContent=avg.toFixed(1)+"%";
+ const avg=rows.length?rows.reduce((s,r)=>s+progressValue(r),0)/rows.length:0;$("kProgress").textContent=avg.toFixed(1)+"%";
  const counts={};rows.forEach(r=>{const s=r.status||"TANPA STATUS";counts[s]=(counts[s]||0)+1});
  $("statusSummary").innerHTML=STATUSES.map(s=>`<div class="status-row"><span>${esc(s)}</span><strong>${counts[s]||0}</strong></div>`).join("");
  drawChart(counts);
@@ -121,7 +122,7 @@ function renderTable(){
  const q=$("searchInput").value.toLowerCase(),cab=$("cabFilter").value,st=$("statusFilter").value;
  const filtered=rows.filter(r=>(!cab||r.cab_name===cab)&&(!st||r.status===st)&&(!q||[r.cab_name,r.gerai_name,r.activity_name,r.catatan,r.tindak_lanjut].join(" ").toLowerCase().includes(q)));
  $("tableCount").textContent=`Menampilkan ${filtered.length} dari ${rows.length} aktivitas`;
- $("progressBody").innerHTML=filtered.map(r=>`<tr><td>${esc(r.cab_name)}</td><td>${esc(r.gerai_name)}</td><td>${esc(r.activity_name)}</td><td>${fmtDate(r.plan_start)}</td><td>${fmtDate(r.plan_finish)}</td><td>${fmtDate(r.actual_start)}</td><td>${fmtDate(r.actual_finish)}</td><td><div>${Number(r.progress_percent||0).toFixed(1)}%</div><div class="bar"><span style="width:${Math.max(0,Math.min(100,Number(r.progress_percent||0)))}%"></span></div></td><td>${statusTag(r.status)}</td><td>${canEdit?`<button class="secondary" data-edit="${r.id}">Edit</button> <button class="danger" data-delete="${r.id}">Hapus</button>`:"<span class='muted'>Read only</span>"}</td></tr>`).join("")||'<tr><td colspan="10">Tidak ada data sesuai filter.</td></tr>';
+ $("progressBody").innerHTML=filtered.map(r=>`<tr><td>${esc(r.cab_name)}</td><td>${esc(r.gerai_name)}</td><td>${esc(r.activity_name)}</td><td>${fmtDate(r.plan_start)}</td><td>${fmtDate(r.plan_finish)}</td><td>${fmtDate(r.actual_start)}</td><td>${fmtDate(r.actual_finish)}</td><td><div>${progressValue(r).toFixed(1)}%</div><div class="bar"><span style="width:${Math.max(0,Math.min(100,progressValue(r)))}%"></span></div></td><td>${statusTag(r.status)}</td><td>${canEdit?`<button class="secondary" data-edit="${r.id}">Edit</button> <button class="danger" data-delete="${r.id}">Hapus</button>`:"<span class='muted'>Read only</span>"}</td></tr>`).join("")||'<tr><td colspan="10">Tidak ada data sesuai filter.</td></tr>';
 }
 function statusTag(s){const cl=(s||"").includes("SELESAI")?"green":s==="TERLAMBAT"?"red":s==="HOLD / KENDALA"?"amber":"";return `<span class="tag ${cl}">${esc(s||"—")}</span>`}
 function fillSelectors(){
@@ -135,7 +136,7 @@ $("fCab").addEventListener("change",()=>updateGeraiOptions());
 function openModal(r=null){
  if(!canEdit){alert("Akun Anda hanya memiliki akses lihat.");return}
  $("editForm").reset();$("rowId").value=r?.id||"";$("modalTitle").textContent=r?"Ubah Aktivitas":"Tambah Aktivitas";
- if(r){const gr=gerais.find(g=>g.id===r.gerai_id);$("fCab").value=gr?.cab_id||cabs[0]?.id;updateGeraiOptions(r.gerai_id);$("fActivity").value=r.aktivitas_id;$("fTimeline").value=r.timeline??"";$("fPlanStart").value=r.plan_start||"";$("fPlanFinish").value=r.plan_finish||"";$("fActualStart").value=r.actual_start||"";$("fActualFinish").value=r.actual_finish||"";$("fProgress").value=r.progress_percent??0;$("fStatus").value=r.status||STATUSES[0];$("fNotes").value=r.catatan||"";$("fFollowup").value=r.tindak_lanjut||"";}else{if(cabs.length)$("fCab").value=cabs[0].id;updateGeraiOptions();if(activities.length)$("fActivity").value=activities[0].id;}
+ if(r){const gr=gerais.find(g=>g.id===r.gerai_id);$("fCab").value=gr?.cab_id||cabs[0]?.id;updateGeraiOptions(r.gerai_id);$("fActivity").value=r.aktivitas_id;$("fTimeline").value=r.timeline??"";$("fPlanStart").value=r.plan_start||"";$("fPlanFinish").value=r.plan_finish||"";$("fActualStart").value=r.actual_start||"";$("fActualFinish").value=r.actual_finish||"";$("fProgress").value=progressValue(r);$("fStatus").value=r.status||STATUSES[0];$("fNotes").value=r.catatan||"";$("fFollowup").value=r.tindak_lanjut||"";}else{if(cabs.length)$("fCab").value=cabs[0].id;updateGeraiOptions();if(activities.length)$("fActivity").value=activities[0].id;}
  $("formMsg").className="message";$("editModal").classList.remove("hidden");
 }
 function closeModal(){$("editModal").classList.add("hidden")}
@@ -157,22 +158,29 @@ db.auth.getSession().then(({data,error})=>{if(error)showMsg($("loginMsg"),error.
 function val(o,...keys){for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k]}return ""}
 function norm(s){return String(s??"").trim().toLowerCase().replace(/\s+/g," ")}
 function excelDate(v){if(!v)return null;if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==="number"){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,"0")}-${String(d.d).padStart(2,"0")}`}const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);if(m)return `${m[3].length===2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;return null}
+function parseStatusAndNote(raw){
+ const text=String(raw??"").trim();if(!text)return {status:"BELUM DIKERJAKAN",note:""};
+ const upper=text.toUpperCase();
+ const matched=STATUSES.slice().sort((a,b)=>b.length-a.length).find(s=>upper===s||upper.startsWith(s+" :")||upper.startsWith(s+":")||upper.startsWith(s+" -")||upper.startsWith(s+"\n")||upper.startsWith(s+"\r"));
+ if(!matched)return {status:"BELUM DIKERJAKAN",note:text};
+ return {status:matched,note:text.slice(matched.length).replace(/^\s*(?::|-)?\s*/,"").trim()};
+}
 $("importBtn").addEventListener("click",async()=>{
  const file=$("excelFile").files[0];if(!file){showMsg($("importMsg"),"Pilih file Excel terlebih dahulu.");return}if(!canEdit){showMsg($("importMsg"),"Akun Anda tidak memiliki hak import.");return}
  const btn=$("importBtn");btn.disabled=true;showMsg($("importMsg"),"Membaca file dan mencocokkan master data…","success");
  try{
-  const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array",cellDates:true});const sheet=wb.Sheets["DTB_PROGRESS"]||wb.Sheets[wb.SheetNames[0]];const raw=XLSX.utils.sheet_to_json(sheet,{defval:""});if(!raw.length)throw Error("Sheet tidak memiliki baris data.");
+  const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array",cellDates:true});const sheet=wb.Sheets["DTB_PROGRESS"]||wb.Sheets[wb.SheetNames[0]];const raw=XLSX.utils.sheet_to_json(sheet,{range:3,defval:""});if(!raw.length)throw Error("Sheet tidak memiliki baris data.");
   const cabMap=new Map(cabs.map(x=>[norm(x.cab_name),x]));const geraiMap=new Map(gerais.map(x=>[norm(x.gerai_name),x]));const actMap=new Map(activities.map(x=>[norm(x.activity_name),x]));
   const batch=[],issues=[];for(let i=0;i<raw.length;i++){const o=raw[i],cabName=val(o,"CAB","Cab"),geraiName=val(o,"NAMA GERAI","Nama Gerai"),actName=val(o,"AKTIVITAS / PARAMETER","AKTIVITAS/PARAMETER","Aktivitas / Parameter");if(!cabName&&!geraiName&&!actName)continue;const cab=cabMap.get(norm(cabName)),gerai=geraiMap.get(norm(geraiName)),act=actMap.get(norm(actName));if(!cab||!gerai||!act||gerai.cab_id!==cab.id){issues.push(`Baris ${i+2}: master CAB/gerai/aktivitas tidak cocok (${cabName} / ${geraiName} / ${actName})`);continue}
-   const astart=excelDate(val(o,"ACTUAL START","Actual Start")), afin=excelDate(val(o,"ACTUAL FINISH","Actual Finish"));let pct=val(o,"% PROGRESS","PROGRESS","progress_percent");if(pct==="")pct=((astart?1:0)+(afin?1:0))*50;else{pct=Number(String(pct).replace("%","").replace(",","."));if(pct<=1&&String(val(o,"% PROGRESS")).includes("%"))pct*=100;}pct=Math.max(0,Math.min(100,Number(pct)||0));
-   const status=String(val(o,"STATUS","Status")||"BELUM DIKERJAKAN").trim().toUpperCase();batch.push({source_excel_id:Number(val(o,"ID","source_excel_id"))||null,gerai_id:gerai.id,aktivitas_id:act.id,timeline:Number(val(o,"TIMELINE","Timeline"))||null,plan_start:excelDate(val(o,"PLAN START","Plan Start")),plan_finish:excelDate(val(o,"PLAN FINISH","Plan Finish")),actual_start:astart,actual_finish:afin,progress_percent:pct,catatan:String(val(o,"CATATAN","Catatan")||"")||null,tindak_lanjut:String(val(o,"TINDAK LANJUT","Tindak Lanjut")||"")||null,status:STATUSES.includes(status)?status:"BELUM DIKERJAKAN",updated_by:currentUser.id});
+   const astart=excelDate(val(o,"ACTUAL START","Actual Start")), afin=excelDate(val(o,"ACTUAL FINISH","Actual Finish"));let pct=val(o,"% PROGRESS","PROGRESS","progress_percent");if(pct==="")pct=((astart?1:0)+(afin?1:0))*50;else{pct=Number(String(pct).replace("%","").replace(",","."));if(pct>0&&pct<=1)pct*=100;}pct=Math.max(0,Math.min(100,Number(pct)||0));
+   const parsed=parseStatusAndNote(val(o,"STATUS","Status"));const originalNote=String(val(o,"CATATAN","Catatan")||"").trim();const combinedNote=[originalNote,parsed.note?("Catatan tambahan dari kolom STATUS: "+parsed.note):""].filter(Boolean).join("\n\n");batch.push({source_excel_id:Number(val(o,"ID","source_excel_id"))||null,gerai_id:gerai.id,aktivitas_id:act.id,timeline:Number(val(o,"TIMELINE","Timeline"))||null,plan_start:excelDate(val(o,"PLAN START","Plan Start")),plan_finish:excelDate(val(o,"PLAN FINISH","Plan Finish")),actual_start:astart,actual_finish:afin,progress_percent:pct,catatan:combinedNote||null,tindak_lanjut:String(val(o,"TINDAK LANJUT","Tindak Lanjut")||"")||null,status:parsed.status,updated_by:currentUser.id});
   }
   if(!batch.length)throw Error("Tidak ada baris valid. Periksa kecocokan nama master data.");
   let success=0;for(let i=0;i<batch.length;i+=100){const part=batch.slice(i,i+100);const {error}=await db.from("progress_aktivitas").upsert(part,{onConflict:"gerai_id,aktivitas_id"});if(error)throw Error(`Gagal pada batch ${Math.floor(i/100)+1}: ${error.message}`);success+=part.length;}
   await refreshAll();const summary=`Import selesai: ${success} baris diproses. ${issues.length} baris dilewati karena master data tidak cocok.`+(issues.length?"\nContoh: "+issues.slice(0,5).join(" | "):"");showMsg($("importMsg"),summary,"success");
  }catch(e){showMsg($("importMsg"),e.message)}finally{btn.disabled=false}
 });
-$("exportBtn").addEventListener("click",()=>{if(!window.XLSX){showMsg($("exportMsg"),"Library Excel tidak termuat. Periksa koneksi internet.");return}const data=rows.map(r=>({ID:r.source_excel_id,CAB:r.cab_name,"NAMA GERAI":r.gerai_name,"AKTIVITAS / PARAMETER":r.activity_name,TIMELINE:r.timeline,"PLAN START":r.plan_start,"PLAN FINISH":r.plan_finish,"ACTUAL START":r.actual_start,"ACTUAL FINISH":r.actual_finish,"% PROGRESS":Number(r.progress_percent||0)/100,CATATAN:r.catatan,"TINDAK LANJUT":r.tindak_lanjut,STATUS:r.status}));const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx");showMsg($("exportMsg"),`${data.length} baris berhasil disiapkan untuk diunduh.`,"success")});
+$("exportBtn").addEventListener("click",()=>{if(!window.XLSX){showMsg($("exportMsg"),"Library Excel tidak termuat. Periksa koneksi internet.");return}const data=rows.map(r=>({ID:r.source_excel_id,CAB:r.cab_name,"NAMA GERAI":r.gerai_name,"AKTIVITAS / PARAMETER":r.activity_name,TIMELINE:r.timeline,"PLAN START":r.plan_start,"PLAN FINISH":r.plan_finish,"ACTUAL START":r.actual_start,"ACTUAL FINISH":r.actual_finish,"% PROGRESS":progressValue(r)/100,CATATAN:r.catatan,"TINDAK LANJUT":r.tindak_lanjut,STATUS:r.status}));const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"DATA_PROGRESS_PROJECT_CONTROL_CENTRE.xlsx");showMsg($("exportMsg"),`${data.length} baris berhasil disiapkan untuk diunduh.`,"success")});
 $("templateBtn").addEventListener("click",()=>{const ws=XLSX.utils.aoa_to_sheet([["ID","CAB","NAMA GERAI","AKTIVITAS / PARAMETER","TIMELINE","PLAN START","PLAN FINISH","ACTUAL START","ACTUAL FINISH","% PROGRESS","CATATAN","TINDAK LANJUT","STATUS"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"DTB_PROGRESS");XLSX.writeFile(wb,"TEMPLATE_IMPORT_PROGRESS_GERAI.xlsx")});
 
 // Text & voice analytics assistant
@@ -180,18 +188,79 @@ let recognition=null;
 function say(text){$("voiceResponse").textContent=text;if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="id-ID";speechSynthesis.speak(u)}}
 function diffDays(a,b){if(!a||!b)return null;return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000)}
 function delayDays(r){const plan=diffDays(r.plan_start,r.plan_finish);if(r.actual_finish&&r.plan_start&&plan!==null)return Math.max(0,diffDays(r.plan_start,r.actual_finish)-plan);if(!r.actual_finish&&r.plan_finish&&new Date(r.plan_finish+"T00:00:00")<new Date(new Date().toDateString()))return Math.max(1,diffDays(r.plan_finish,new Date().toISOString().slice(0,10)));return 0}
-function cabAnalysis(){const m=new Map();rows.forEach(r=>{const n=r.cab_name||"CAB tidak diketahui";if(!m.has(n))m.set(n,[]);m.get(n).push({...r,delay:delayDays(r)})});return [...m].map(([name,list])=>({name,list,avg:list.reduce((a,r)=>a+Number(r.progress_percent||0),0)/(list.length||1),stores:new Set(list.map(r=>r.gerai_name)).size,late:list.filter(r=>r.delay>0||r.status==="TERLAMBAT")})).sort((a,b)=>a.avg-b.avg)}
+function cabAnalysis(){const m=new Map();rows.forEach(r=>{const n=r.cab_name||"CAB tidak diketahui";if(!m.has(n))m.set(n,[]);m.get(n).push({...r,delay:delayDays(r)})});return [...m].map(([name,list])=>({name,list,avg:list.reduce((a,r)=>a+progressValue(r),0)/(list.length||1),stores:new Set(list.map(r=>r.gerai_name)).size,late:list.filter(r=>r.delay>0||r.status==="TERLAMBAT")})).sort((a,b)=>a.avg-b.avg)}
 function drawMiniChart(id,labels,values){const cv=$(id);if(!cv)return;const ctx=cv.getContext("2d"),dpr=devicePixelRatio||1,w=cv.clientWidth||500,h=230;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const left=34,bottom=45,top=14,slot=(w-left-10)/Math.max(1,values.length),bw=Math.min(38,slot*.6);values.forEach((v,i)=>{const bh=(h-top-bottom)*v/100,x=left+i*slot+(slot-bw)/2,y=h-bottom-bh;ctx.fillStyle=v<40?"#f2c36d":"#36c5d2";ctx.fillRect(x,y,bw,bh);ctx.fillStyle="#eaf2ff";ctx.font="11px sans-serif";ctx.textAlign="center";ctx.fillText(v.toFixed(1)+"%",x+bw/2,y-5);ctx.fillStyle="#9eb2cc";ctx.fillText(labels[i].length>12?labels[i].slice(0,11)+"…":labels[i],x+bw/2,h-22)})}
 function showCABReport(name){const cab=cabAnalysis().find(x=>norm(x.name)===norm(name));if(!cab){say("CAB "+name+" tidak ditemukan dalam data yang dapat diakses.");$("assistantReport").innerHTML="";return}
- const gm=new Map();cab.list.forEach(r=>{if(!gm.has(r.gerai_name))gm.set(r.gerai_name,[]);gm.get(r.gerai_name).push(r)});const stores=[...gm].map(([name,list])=>({name,avg:list.reduce((a,r)=>a+Number(r.progress_percent||0),0)/list.length})).sort((a,b)=>a.avg-b.avg);const late=[...cab.late].sort((a,b)=>b.delay-a.delay),hold=cab.list.filter(r=>r.status==="HOLD / KENDALA").length;
+ const gm=new Map();cab.list.forEach(r=>{if(!gm.has(r.gerai_name))gm.set(r.gerai_name,[]);gm.get(r.gerai_name).push(r)});const stores=[...gm].map(([name,list])=>({name,avg:list.reduce((a,r)=>a+progressValue(r),0)/list.length})).sort((a,b)=>a.avg-b.avg);const late=[...cab.late].sort((a,b)=>b.delay-a.delay),hold=cab.list.filter(r=>r.status==="HOLD / KENDALA").length;
  const concerns=[];if(cab.avg<40)concerns.push("Rata-rata progres di bawah 40%; perlu percepatan dan pemantauan harian.");else if(cab.avg<70)concerns.push("Rata-rata progres belum mencapai 70%; pantau aktivitas kritis.");if(late.length)concerns.push(late.length+" aktivitas terlambat atau melewati plan finish.");if(hold)concerns.push(hold+" aktivitas berstatus HOLD / KENDALA.");if(!concerns.length)concerns.push("Belum terdeteksi keterlambatan berdasarkan tanggal dan status yang tersedia.");
  const actions=[];if(late.length)actions.push("Prioritaskan aktivitas dengan keterlambatan terbesar; minta recovery plan, PIC, dan tanggal komitmen.");if(hold)actions.push("Eskalasi kendala berstatus HOLD dan tetapkan PIC penyelesaian.");if(stores.length)actions.push("Mulai review dari gerai "+stores[0].name+" dengan rata-rata progres terendah ("+stores[0].avg.toFixed(1)+"%).");actions.push("Perbarui tanggal aktual, catatan, dan tindak lanjut agar analisis selalu akurat.");
  $("assistantReport").innerHTML=`<h3>Laporan CAB ${esc(cab.name)}</h3><div class="assistant-kpis"><div class="assistant-kpi"><small>RATA-RATA PROGRES</small><strong>${cab.avg.toFixed(1)}%</strong></div><div class="assistant-kpi"><small>JUMLAH GERAI</small><strong>${cab.stores}</strong></div><div class="assistant-kpi"><small>AKTIVITAS</small><strong>${cab.list.length}</strong></div><div class="assistant-kpi"><small>TERLAMBAT</small><strong>${late.length}</strong></div></div>
  <div class="assistant-report-grid"><div class="assistant-report-card"><h3>Grafik progres per gerai</h3><canvas id="assistantChart"></canvas></div><div class="assistant-report-card"><h3>Point concern</h3><ul>${concerns.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Rekomendasi tindakan</h3><ul>${actions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div class="assistant-report-card"><h3>Aktivitas paling terlambat</h3>${late.length?`<ol>${late.slice(0,10).map(r=>`<li><b>${esc(r.activity_name)}</b> — ${esc(r.gerai_name)}<br><span class="muted">Progres ${Number(r.progress_percent||0).toFixed(1)}% · terlambat ${r.delay} hari · Plan finish ${r.plan_finish||"-"} · Actual finish ${r.actual_finish||"belum selesai"}</span>${r.tindak_lanjut?`<br><span class="muted">Tindak lanjut: ${esc(r.tindak_lanjut)}</span>`:""}</li>`).join("")}</ol>`:"Tidak ada aktivitas terlambat yang terdeteksi."}</div>
+ <div class="assistant-report-card"><h3>Aktivitas paling terlambat</h3>${late.length?`<ol>${late.slice(0,10).map(r=>`<li><b>${esc(r.activity_name)}</b> — ${esc(r.gerai_name)}<br><span class="muted">Progres ${progressValue(r).toFixed(1)}% · terlambat ${r.delay} hari · Plan finish ${r.plan_finish||"-"} · Actual finish ${r.actual_finish||"belum selesai"}</span>${r.tindak_lanjut?`<br><span class="muted">Tindak lanjut: ${esc(r.tindak_lanjut)}</span>`:""}</li>`).join("")}</ol>`:"Tidak ada aktivitas terlambat yang terdeteksi."}</div>
  <div class="assistant-report-card"><h3>Gerai dengan progres terendah</h3>${stores.slice(0,8).map(x=>`<p style="display:flex;justify-content:space-between;border-bottom:1px solid #29435f;padding:5px 0"><span>${esc(x.name)}</span><b>${x.avg.toFixed(1)}%</b></p>`).join("")}<p class="muted">Aktivitas HOLD: ${hold}</p></div></div>`;
  drawMiniChart("assistantChart",stores.slice(0,10).map(x=>x.name),stores.slice(0,10).map(x=>x.avg));const worst=late[0];say(`CAB ${cab.name}. Rata-rata progres ${cab.avg.toFixed(1)} persen. Ada ${cab.stores} gerai, ${cab.list.length} aktivitas dan ${late.length} aktivitas terlambat. ${worst?`Paling terlambat ${worst.activity_name} di ${worst.gerai_name}, ${worst.delay} hari.`:"Tidak ada keterlambatan terdeteksi."}`)}
-function askAssistant(q){const c=norm(q);$("voiceTranscript").textContent=q;if(!rows.length){say("Data belum termuat. Silakan refresh data.");return}if(c.includes("paling rendah")||c.includes("terendah")){const low=cabAnalysis()[0];if(low)showCABReport(low.name);return}const found=cabs.find(x=>c.includes(norm(x.cab_name)));if(found){showCABReport(found.cab_name);return}if(c.includes("seluruh cab")||c.includes("semua cab")){const st=cabAnalysis();$("assistantReport").innerHTML=`<h3>Perbandingan seluruh CAB</h3><div class="assistant-report-card"><canvas id="assistantChart"></canvas></div><div class="table-wrap"><table><thead><tr><th>CAB</th><th>Progres rata-rata</th><th>Gerai</th><th>Terlambat</th></tr></thead><tbody>${st.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.avg.toFixed(1)}%</td><td>${x.stores}</td><td>${x.late.length}</td></tr>`).join("")}</tbody></table></div>`;drawMiniChart("assistantChart",st.map(x=>x.name),st.map(x=>x.avg));say("CAB terendah adalah "+st[0].name+" dengan progres "+st[0].avg.toFixed(1)+" persen.");return}if(c.includes("dashboard")){setPage("dashboard");say("Membuka dashboard.");return}if(c.includes("monitor")){setPage("monitoring");say("Membuka monitoring.");return}if(c.includes("import")||c.includes("export")){setPage("import");say("Membuka import export.");return}const st=cabAnalysis(),avg=rows.reduce((a,r)=>a+Number(r.progress_percent||0),0)/rows.length;say(`Ada ${st.length} CAB, ${gerais.length} gerai dan ${rows.length} aktivitas. Rata-rata progres ${avg.toFixed(1)} persen. CAB terendah ${st[0].name} ${st[0].avg.toFixed(1)} persen. Ketik nama CAB untuk laporan lengkap.`)}
+function askAssistant(q){
+ const raw=String(q||"").trim(),c=norm(raw);$("voiceTranscript").textContent=raw;
+ if(!rows.length){say("Data belum termuat. Silakan tekan Refresh Data.");return}
+ const any=a=>a.some(x=>c.includes(x));
+ // Navigation requests must perform the requested action, not fall through to a generic summary.
+ if(any(["dashboard","buka beranda","halaman utama","tampilkan beranda"])){
+   setPage("dashboard");
+   const total=rows.length,average=rows.reduce((n,r)=>n+progressValue(r),0)/(total||1);
+   const counts=STATUSES.map(st=>`${st}: ${rows.filter(r=>r.status===st).length}`);
+   const byCab=cabAnalysis().map(x=>`${x.name} ${x.avg.toFixed(1)}%`).join("; ");
+   $("assistantReport").innerHTML=`<h3>Dashboard seluruh data yang dapat diakses</h3><div class="assistant-kpis"><div class="assistant-kpi"><small>CAB</small><strong>${cabs.length}</strong></div><div class="assistant-kpi"><small>GERAI</small><strong>${gerais.length}</strong></div><div class="assistant-kpi"><small>AKTIVITAS</small><strong>${total}</strong></div><div class="assistant-kpi"><small>RATA-RATA PROGRES</small><strong>${average.toFixed(1)}%</strong></div></div><div class="assistant-report-card"><h3>Distribusi status</h3><p>${esc(counts.join(" · "))}</p><h3>Progres per CAB</h3><p>${esc(byCab)}</p></div>`;
+   say(`Dashboard dibuka. Terdapat ${cabs.length} CAB, ${gerais.length} gerai, ${total} aktivitas. Rata-rata progres ${average.toFixed(1)} persen.`);
+   return;
+ }
+ if(any(["buka monitoring","halaman monitoring","tampilkan monitoring"])){setPage("monitoring");say("Halaman Monitoring Data dibuka.");return}
+ if(any(["buka import","halaman import","import excel","export excel"])){setPage("import");say("Halaman Import dan Export Excel dibuka.");return}
+
+ const cab=cabs.find(x=>c.includes(norm(x.cab_name)));
+ const gerai=gerais.find(x=>c.includes(norm(x.gerai_name)));
+ const activity=activities.find(x=>c.includes(norm(x.activity_name)));
+ const status=STATUSES.find(x=>c.includes(norm(x)));
+ let data=rows.slice();
+ if(cab)data=data.filter(r=>r.cab_name===cab.cab_name);
+ if(gerai)data=data.filter(r=>r.gerai_name===gerai.gerai_name);
+ if(activity)data=data.filter(r=>r.activity_name===activity.activity_name);
+ if(status)data=data.filter(r=>r.status===status);
+ const year=c.match(/\b20\d{2}\b/);if(year)data=data.filter(r=>[r.plan_start,r.plan_finish,r.actual_start,r.actual_finish].some(d=>d&&String(d).startsWith(year[0])));
+ const months={januari:"01",februari:"02",maret:"03",april:"04",mei:"05",juni:"06",juli:"07",agustus:"08",september:"09",oktober:"10",november:"11",desember:"12"};
+ const month=Object.keys(months).find(m=>c.includes(m));if(month)data=data.filter(r=>[r.plan_start,r.plan_finish,r.actual_start,r.actual_finish].some(d=>d&&String(d).slice(5,7)===months[month]));
+ if(!data.length){say("Tidak ditemukan data yang cocok. Periksa nama CAB, gerai, aktivitas, status, atau periode.");$("assistantReport").innerHTML="";return}
+ const avg=list=>list.reduce((n,r)=>n+progressValue(r),0)/(list.length||1);
+ const late=data.filter(r=>r.status==="TERLAMBAT"||delayDays(r)>0);
+ const countStatus=STATUSES.map(st=>({status:st,count:data.filter(r=>r.status===st).length}));
+ const byCab=new Map();data.forEach(r=>{const k=r.cab_name||"CAB tidak diketahui";if(!byCab.has(k))byCab.set(k,[]);byCab.get(k).push(r)});
+ const cabGroups=[...byCab].map(([name,list])=>({name,list,avg:avg(list),stores:new Set(list.map(r=>r.gerai_name)).size,late:list.filter(r=>r.status==="TERLAMBAT"||delayDays(r)>0).length})).sort((a,b)=>a.avg-b.avg);
+ const byGerai=new Map();data.forEach(r=>{const k=r.gerai_name||"Gerai tidak diketahui";if(!byGerai.has(k))byGerai.set(k,[]);byGerai.get(k).push(r)});
+ const geraiGroups=[...byGerai].map(([name,list])=>({name,list,avg:avg(list)})).sort((a,b)=>a.avg-b.avg);
+ const lowest=any(["terendah","paling rendah","terkecil","terburuk","tertinggal"]);
+ const highest=any(["tertinggi","paling tinggi","terbesar","terbaik"]);
+ const asksCount=any(["jumlah","berapa","paling sedikit","terbanyak","aktivitas terbanyak","aktivitas paling banyak"]);
+ const asksLate=any(["terlambat","delay","telat","melewati plan"]);
+ const asksNotes=any(["catatan","keterangan","meeting","interview","pelamar","kendala","tindak lanjut","recruitment","rekrutmen"]);
+ const asksAll=any(["seluruh","semua","bandingkan","perbandingan","ringkasan","dashboard","laporan lengkap"]);
+ let title="",summary="";
+ if(lowest||highest){
+   const metricCount=asksCount;
+   const ranking=metricCount?cabGroups.slice().sort((a,b)=>a.list.length-b.list.length):cabGroups.slice().sort((a,b)=>a.avg-b.avg);
+   const chosen=highest?ranking[ranking.length-1]:ranking[0];
+   title=`CAB ${highest?"tertinggi":"terendah"} berdasarkan ${metricCount?"jumlah aktivitas":"rata-rata progres"}`;
+   summary=`${chosen.name}: ${metricCount?chosen.list.length+" aktivitas":chosen.avg.toFixed(1)+"% rata-rata progres"}. ${chosen.stores} gerai.`;
+   if(!metricCount)summary+=` Jumlah aktivitas ${chosen.list.length}; aktivitas terlambat ${chosen.late}.`;
+ } else if(asksLate){title="Daftar aktivitas terlambat";summary=`Ditemukan ${late.length} aktivitas terlambat dari ${data.length} aktivitas pada filter ini.`}
+ else if(asksNotes){title="Catatan dan tindak lanjut";const matches=data.filter(r=>r.catatan||r.tindak_lanjut);summary=`Ditemukan ${matches.length} aktivitas yang memiliki catatan atau tindak lanjut.`}
+ else {title=cab?`Laporan CAB ${cab.cab_name}`:gerai?`Laporan gerai ${gerai.gerai_name}`:activity?`Analisis aktivitas ${activity.activity_name}`:"Ringkasan data progres";summary=`${data.length} aktivitas; rata-rata progres ${avg(data).toFixed(1)}%; ${late.length} aktivitas terlambat.`}
+ const detail=[];
+ detail.push("Distribusi status: "+countStatus.map(x=>`${x.status} ${x.count}`).join(" · "));
+ detail.push("Rata-rata progres per CAB: "+cabGroups.map(x=>`${x.name} ${x.avg.toFixed(1)}% (${x.list.length} aktivitas)`).join("; "));
+ if(asksLate)detail.push("Aktivitas terlambat: "+late.slice().sort((a,b)=>delayDays(b)-delayDays(a)).slice(0,25).map(r=>`${r.cab_name} / ${r.gerai_name} / ${r.activity_name} — ${progressValue(r).toFixed(1)}%, plan finish ${fmtDate(r.plan_finish)}, terlambat ${delayDays(r)} hari`).join("; "));
+ if(asksNotes){const matches=data.filter(r=>r.catatan||r.tindak_lanjut);detail.push("Catatan: "+matches.slice(0,30).map(r=>`${r.gerai_name} / ${r.activity_name}: ${[r.catatan,r.tindak_lanjut].filter(Boolean).join(" | ")}`).join("; "))}
+ $("assistantReport").innerHTML=`<h3>${esc(title)}</h3><div class="assistant-kpis"><div class="assistant-kpi"><small>AKTIVITAS</small><strong>${data.length}</strong></div><div class="assistant-kpi"><small>RATA-RATA PROGRES</small><strong>${avg(data).toFixed(1)}%</strong></div><div class="assistant-kpi"><small>TERLAMBAT</small><strong>${late.length}</strong></div><div class="assistant-kpi"><small>GERAI</small><strong>${new Set(data.map(r=>r.gerai_name)).size}</strong></div></div><div class="assistant-report-card"><p>${esc(summary)}</p><p class="muted" style="white-space:pre-wrap">${esc(detail.join("\\n\\n"))}</p></div><div class="assistant-report-grid"><div class="assistant-report-card"><h3>Ranking CAB berdasarkan progres</h3><ol>${cabGroups.map(g=>`<li>${esc(g.name)} — ${g.avg.toFixed(1)}% (${g.list.length} aktivitas, ${g.late} terlambat)</li>`).join("")}</ol></div><div class="assistant-report-card"><h3>Gerai dengan progres terendah</h3><ol>${geraiGroups.slice(0,15).map(g=>`<li>${esc(g.name)} — ${g.avg.toFixed(1)}% (${g.list.length} aktivitas)</li>`).join("")}</ol></div></div>`;
+ say(summary);
+}
 $("assistantSend").addEventListener("click",()=>{const q=$("assistantInput").value.trim();if(q)askAssistant(q)});$("assistantInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("assistantSend").click()});
 $("listenBtn").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say("Fitur suara tidak tersedia. Silakan ketik pertanyaan.");return}try{recognition=new SR();recognition.lang="id-ID";recognition.interimResults=false;recognition.onresult=e=>askAssistant(e.results[0][0].transcript);recognition.onerror=()=>say("Mikrofon bermasalah. Silakan ketik pertanyaan.");recognition.start()}catch(e){say("Mikrofon tidak dapat digunakan. Silakan ketik pertanyaan.")}});$("stopVoiceBtn").addEventListener("click",()=>{if(recognition)recognition.stop();if("speechSynthesis"in window)speechSynthesis.cancel();say("Suara dihentikan.")});
 })();
